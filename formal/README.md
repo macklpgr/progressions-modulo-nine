@@ -1,6 +1,6 @@
 # Lean checks for "Four-term progressions modulo nine"
 
-**The main modulo-nine bound in Theorem 1 is a written proof.** Five results in [ThreeClasses.lean](ThreeClasses.lean) formalise key parts of Proposition 3. [Nine.lean](Nine.lean) and [DensityNine.lean](DensityNine.lean) specialise further steps to nine. The other twenty files contain the full proof of Theorem 2 and the stated checks below.
+**The main modulo-nine bound in Theorem 1 is a written proof.** Five results in [ThreeClasses.lean](ThreeClasses.lean) formalise key parts of Proposition 3. [Nine.lean](Nine.lean), [DensityNine.lean](DensityNine.lean), [SamplingNine.lean](SamplingNine.lean) and [CapNine.lean](CapNine.lean) specialise further steps to nine. The other twenty files contain the full proof of Theorem 2 and the stated checks below.
 
 For Theorem 2, let `q = p^m` with `m ≥ 2` and `h = q/p`, let `I` consist of four indices in `Z_q`, two in each of two residue classes modulo `p`, and let `A` contain no set `{x + i d : i ∈ I}` with `d` of additive order `q`. Then `|A|/q^n ≤ exp(-κ_p n/(h²-1))` with `κ_2 = 1/100` and `κ_p = (√p-1)²/10` for odd `p`, and `|A|/q^n ≤ exp(-6δ²n/(h²-1))` for every `δ` that is admissible for `q`. The eight values of Table 2 are admissible, and for `q = 4` the bound is `exp(-121n/20000)`. The files also prove Corollary 6(a) on the set of steps. The exact scope is listed below.
 
@@ -31,8 +31,18 @@ For four consecutive indices at nine, the additional files use the namespace `Fu
 | `output_injective`, `count_hits` | On any subset of the suffix space the assignment (w,z) ↦ (2z−w,w) is injective. For an undetectable block the rank loss bounds the actual number of hits by the fibre size times the sum of four codimensions. |
 | `average_bound`, `remove_five` | Given the local and global losses and the bound on detectable residues, sum over all residues. Given the corresponding inequality on powers, discard the constant five. |
 | `density_from_counts` | From the mean estimate in Proposition 3 and the sampling inequality on Cartesian powers, derive the exponential density bound with denominator 16000 log 3. The proof handles empty fibres separately. It uses a supporting line in place of Jensen’s inequality. |
+| `affine_sampling`, `sampling_of_cap` | Assuming the cap set bound, prove the sampling inequality on every Cartesian power of an arbitrary fibre. The count includes zero steps. |
+| `cap_three` | Every subset of the k-dimensional space over the field of three elements without a nonconstant three-term progression has density at most exp(−k/12). |
+| `density_of_mean` | Given Proposition 3’s mean-count bound for the actual fibres of a set in ℤ₉ⁿ, its density is at most exp(−n/(16000 log 3)). The cap set and sampling estimates are proved internally. |
 
-The paper supplies the substitutions for the separated expansion, the construction of the two filtrations and witnesses, the vanishing hypotheses, the generating-function bound, the Cartesian-product identities, the sampling estimate and the induction. These files do not prove Proposition 3 or Theorem 1 end to end.
+### What remains in the written proof at nine
+
+The remaining implication is from four-term avoidance to the mean-count bound in Proposition 3. In particular, the paper supplies the substitutions and vanishing conditions in the separated expansion, the filtrations and isolating witnesses, the bound on the number of labels and the product argument for the mean. The Lean files prove parts of that implication. They do not prove Proposition 3 or Theorem 1 end to end.
+
+### Two differences from the paper at nine
+
+* **Sampling.** The paper samples translates of free summands. Lean averages over maps preserving the three-term relation. For any two distinct source points, affine maps alone can prescribe both images. Translation in the finite group of relation-preserving maps therefore makes those images independent and uniform. They may coincide. This costs a zero step, already included in `Hits`. Deleting all starting points of nonconstant progressions leaves a cap and costs at most the number of ordered progressions. The resulting estimate works even when the source dimension exceeds the target dimension.
+* **Cap sets.** Lean sums a product of three low-degree functions over progressions. Below total degree 4k this sum vanishes. On a cap only the diagonal contributes. Two opposite pivots isolate a coordinate where the third function takes value one. This bounds the cap size by three times the number of omitted monomials. The exponential moment at 1/2 and Cartesian powers give the exponent 1/12.
 
 In particular, `card_le_mod_nine` in Table.lean is for two pairs of indices modulo three, such as 0,1,3,4. It does not apply to four consecutive terms modulo nine.
 
@@ -133,13 +143,13 @@ set -eu
 mkdir -p build
 for f in Pivots Triangular Rank Costs Degree Carry Main Cyclic Count Explicit \
          Moment Order Trimmed Uniform Levels Table FirstBound Admissible Steps Weights \
-         ThreeClasses Nine DensityNine
+         ThreeClasses Nine DensityNine SamplingNine CapNine
 do
   LEAN_PATH="$PWD/build:$DEPS" "$LEAN" -j1 -o "build/$f.olean" "$f.lean"
 done
 ~~~
 
-The 23 files contain 181 `#print axioms` commands. The checked dependency lists contain only `propext`, `Classical.choice` and `Quot.sound`, or a subset. There are no admitted proofs or additional axioms. On a partial Mathlib installation ensure that `Mathlib.Algebra.Field.ZMod` is compiled as well.
+The 25 files contain 186 `#print axioms` commands. The checked dependency lists contain only `propext`, `Classical.choice` and `Quot.sound`, or a subset. There are no admitted proofs or additional axioms. On a partial Mathlib installation ensure that `Mathlib.Algebra.Field.ZMod` is compiled as well.
 
 ### Source fingerprints
 

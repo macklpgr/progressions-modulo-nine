@@ -22,7 +22,7 @@ At modulus nine the Table 2 exponent applies to indices 0, 1, 3, 4. The bound fo
 | --- | --- |
 | Theorem 1, including four consecutive terms modulo nine | Written proof in Sections 1 and 2. No end-to-end Lean proof. |
 | Parts of Proposition 3 | [ThreeClasses.lean](formal/ThreeClasses.lean) proves the rank loss for a partial permutation and for four restricted spaces, the bound on isolated blocks given the separated expansions and vanishing hypotheses, and the integer degree inequality. |
-| Four consecutive terms at nine | [Nine.lean](formal/Nine.lean) checks the step criterion, the within-fibre map and rank loss, the averaging bound and removal of the factor five. [DensityNine.lean](formal/DensityNine.lean) derives the exponent from the mean-count and sampling bounds. Those inputs still require written proofs. |
+| Four consecutive terms at nine | [Nine.lean](formal/Nine.lean) checks the step criterion, the within-fibre map and rank loss, the averaging bound and removal of the factor five. [SamplingNine.lean](formal/SamplingNine.lean) and [CapNine.lean](formal/CapNine.lean) prove the sampling and cap set bounds. Together with [DensityNine.lean](formal/DensityNine.lean), they give the stated density bound from Proposition 3 alone. The proof that four-term avoidance implies Proposition 3 still relies on the paper. |
 | Theorem 2, including all admissible parameters and the rate 121/20000 modulo four | Lean, [two_class_bound](formal/Admissible.lean) |
 | Admissibility of the eight values in Table 2 | Lean, [table_two_admissible](formal/Admissible.lean) |
 | Corollary 6(a) for the two-class patterns | Lean, [reduced_steps_two_classes](formal/Steps.lean) |
