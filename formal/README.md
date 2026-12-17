@@ -1,10 +1,10 @@
 # Lean checks for "Four-term progressions modulo nine"
 
-**The main modulo-nine bound in Theorem 1 is a written proof.** Five results in [ThreeClasses.lean](ThreeClasses.lean) formalise key parts of Proposition 3. The other twenty files contain the full proof of Theorem 2 and the stated checks below.
+**The main modulo-nine bound in Theorem 1 is a written proof.** Five results in [ThreeClasses.lean](ThreeClasses.lean) formalise key parts of Proposition 3. [Nine.lean](Nine.lean) and [DensityNine.lean](DensityNine.lean) specialise further steps to nine. The other twenty files contain the full proof of Theorem 2 and the stated checks below.
 
 For Theorem 2, let `q = p^m` with `m ≥ 2` and `h = q/p`, let `I` consist of four indices in `Z_q`, two in each of two residue classes modulo `p`, and let `A` contain no set `{x + i d : i ∈ I}` with `d` of additive order `q`. Then `|A|/q^n ≤ exp(-κ_p n/(h²-1))` with `κ_2 = 1/100` and `κ_p = (√p-1)²/10` for odd `p`, and `|A|/q^n ≤ exp(-6δ²n/(h²-1))` for every `δ` that is admissible for `q`. The eight values of Table 2 are admissible, and for `q = 4` the bound is `exp(-121n/20000)`. The files also prove Corollary 6(a) on the set of steps. The exact scope is listed below.
 
-Claude Fable wrote the two-class Lean proofs. Codex wrote the three-class lemmas. See the [repository provenance](../README.md#provenance).
+Claude Fable wrote the two-class Lean proofs. Codex wrote the three-class lemmas and the additional modulo-nine proofs. See the [repository provenance](../README.md#provenance).
 
 ## Versions
 
@@ -23,7 +23,18 @@ The statements below are in namespace `FullOrder.ThreeClasses`. The first three 
 | `detected_le_labels` | Given the separated expansions of the two factors in (2), the vanishing condition outside a set of monomial labels and witnesses isolating the diagonal, the number of isolated blocks is at most the number of labels. The two word sets can have different sizes. |
 | `label_budget` | For p ≥ 3, the two degree inequalities at ε = 1/10 and δ = 1/(10p) imply 3(d + u + v) ≤ n. |
 
-The paper supplies the substitutions for this contraction, the construction of the two filtrations and witnesses, the verification of the matching maps and the vanishing hypotheses, the generating-function and probability estimates, and the induction. In particular, `card_le_mod_nine` in Table.lean is for two pairs of indices modulo three, such as 0,1,3,4. It does not apply to four consecutive terms modulo nine.
+For four consecutive indices at nine, the additional files use the namespace `FullOrder.ThreeClasses.Nine`.
+
+| Declaration | Scope |
+| --- | --- |
+| `distinct_gaps`, `same_fibre` | The three possible gaps are all nonzero exactly when a step has a nonzero residue. Inside a single fibre the suffixes are w, z, 2z−w, w. |
+| `output_injective`, `count_hits` | On any subset of the suffix space the assignment (w,z) ↦ (2z−w,w) is injective. For an undetectable block the rank loss bounds the actual number of hits by the fibre size times the sum of four codimensions. |
+| `average_bound`, `remove_five` | Given the local and global losses and the bound on detectable residues, sum over all residues. Given the corresponding inequality on powers, discard the constant five. |
+| `density_from_counts` | From the mean estimate in Proposition 3 and the sampling inequality on Cartesian powers, derive the exponential density bound with denominator 16000 log 3. The proof handles empty fibres separately. It uses a supporting line in place of Jensen’s inequality. |
+
+The paper supplies the substitutions for the separated expansion, the construction of the two filtrations and witnesses, the vanishing hypotheses, the generating-function bound, the Cartesian-product identities, the sampling estimate and the induction. These files do not prove Proposition 3 or Theorem 1 end to end.
+
+In particular, `card_le_mod_nine` in Table.lean is for two pairs of indices modulo three, such as 0,1,3,4. It does not apply to four consecutive terms modulo nine.
 
 ## Two residue classes
 
@@ -122,13 +133,13 @@ set -eu
 mkdir -p build
 for f in Pivots Triangular Rank Costs Degree Carry Main Cyclic Count Explicit \
          Moment Order Trimmed Uniform Levels Table FirstBound Admissible Steps Weights \
-         ThreeClasses
+         ThreeClasses Nine DensityNine
 do
   LEAN_PATH="$PWD/build:$DEPS" "$LEAN" -j1 -o "build/$f.olean" "$f.lean"
 done
 ~~~
 
-The 21 files contain 174 `#print axioms` commands. The checked dependency lists contain only `propext`, `Classical.choice` and `Quot.sound`, or a subset. There are no admitted proofs or additional axioms. On a partial Mathlib installation ensure that `Mathlib.Algebra.Field.ZMod` is compiled as well.
+The 23 files contain 181 `#print axioms` commands. The checked dependency lists contain only `propext`, `Classical.choice` and `Quot.sound`, or a subset. There are no admitted proofs or additional axioms. On a partial Mathlib installation ensure that `Mathlib.Algebra.Field.ZMod` is compiled as well.
 
 ### Source fingerprints
 

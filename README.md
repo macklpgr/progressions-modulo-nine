@@ -22,6 +22,7 @@ At modulus nine the Table 2 exponent applies to indices 0, 1, 3, 4. The bound fo
 | --- | --- |
 | Theorem 1, including four consecutive terms modulo nine | Written proof in Sections 1 and 2. No end-to-end Lean proof. |
 | Parts of Proposition 3 | [ThreeClasses.lean](formal/ThreeClasses.lean) proves the rank loss for a partial permutation and for four restricted spaces, the bound on isolated blocks given the separated expansions and vanishing hypotheses, and the integer degree inequality. |
+| Four consecutive terms at nine | [Nine.lean](formal/Nine.lean) checks the step criterion, the within-fibre map and rank loss, the averaging bound and removal of the factor five. [DensityNine.lean](formal/DensityNine.lean) derives the exponent from the mean-count and sampling bounds. Those inputs still require written proofs. |
 | Theorem 2, including all admissible parameters and the rate 121/20000 modulo four | Lean, [two_class_bound](formal/Admissible.lean) |
 | Admissibility of the eight values in Table 2 | Lean, [table_two_admissible](formal/Admissible.lean) |
 | Corollary 6(a) for the two-class patterns | Lean, [reduced_steps_two_classes](formal/Steps.lean) |
@@ -69,6 +70,20 @@ python3 -B extremal.py
 
 The rational inequalities certify numerical choices conditional on the formulas. Finite enumeration and random tests do not prove the general arguments. The cited theorems are external inputs.
 
+### Independent finite tests for the three-class proof
+
+These additional programs need NumPy (tested with 1.26.4). Run from the repository root with assertions enabled.
+
+~~~sh
+python3 -B checks/test_contraction.py
+python3 -B checks/test_fibres.py
+python3 -B checks/test_sampling.py
+~~~
+
+* `test_contraction.py` uses the Newton binomial basis and finite differences. It compares two ways of computing the contraction. In the ten-coordinate sample at nine, the matrix for indices 0, 1, 2, 3 has rank 165 over the three-element field, with 166 allowed labels. This is a sampled submatrix of the unrestricted contraction.
+* `test_fibres.py` tests opposite filtrations and isolation on 126 sets at three choices of degree cuts, including two deliberately looser cuts. It also checks deletion on every nonempty subset of the affine plane over the three-element field.
+* `test_sampling.py` enumerates the 117 free lines and 117 free planes through zero in the three-dimensional module modulo nine. It checks the primitive-pair probabilities, the rational constants and the normalisation of the four indices.
+
 ## Provenance
 
-This work was primarily AI-generated. Codex developed the three-class proof and its Lean and Python checks, and worked on the two-class proof, the supporting examples, several-pair bounds and revisions. Gemini Neon contributed a symmetric contraction. Claude Fable refined estimates, extended the proofs and wrote the two-class Lean development. Claude Opus audited earlier arguments and edited the manuscript. Automated review included a separate Codex examination of the three-class proof. No human verification or external peer review is claimed.
+This work was primarily AI-generated. Codex developed the three-class proof, the later Lean supplements and the independent Python checks, and worked on the two-class proof, the supporting examples, several-pair bounds and revisions. Gemini Neon contributed a symmetric contraction. Claude Fable refined estimates, extended the proofs and wrote the two-class Lean development. Claude Opus audited earlier arguments and edited the manuscript. Automated review included a separate Codex examination of the three-class proof. No human verification or external peer review is claimed.
