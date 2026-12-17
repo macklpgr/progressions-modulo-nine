@@ -1,0 +1,948 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=16pt]{geometry}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype,amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{242424}
+\definecolor{note}{HTML}{494949}
+\definecolor{pale}{HTML}{D5D5D5}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Four-term progressions modulo nine},pdfauthor={Mack Grenfell},pdfsubject={Exponential bounds for four distinct terms and for steps of full order},pdfkeywords={arithmetic progression, tensor rank, polynomial method}}
+\renewcommand{\sfdefault}{lmss}
+\pagestyle{myheadings}
+\markright{\small\color{note}\sffamily Four-term progressions modulo nine\hfill M.\ Grenfell\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.4pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\linespread{1.106}
+\newcounter{partnumber}
+\newcommand{\parthead}[1]{\par\addvspace{15pt plus 5pt minus 2pt}\pagebreak[2]\refstepcounter{partnumber}\pdfbookmark[1]{\thepartnumber. #1}{sec\thepartnumber}{\Large\bfseries\color{ink}\thepartnumber\quad #1\par}\nobreak\smallskip\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\figtext}[1]{\par\smallskip{\small\color{note}#1\par}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\myend}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\eps}{\varepsilon}
+\newtheoremstyle{plainblock}{5pt}{4pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{plainblock}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\U}{\mathcal U}
+\begin{document}
+\raggedbottom
+\thispagestyle{plain}
+{\fontsize{24.6}{28}\selectfont\bfseries Four-term progressions modulo nine\par}
+\vspace{6pt}
+Mack Grenfell\hfill{\small\color{note}17 December 2026\par}
+\smallskip
+
+\lead{Abstract.}
+A subset of $(\Z/9\Z)^n$ with no four distinct terms in arithmetic progression has
+density at most $\exp(-n/(16000\log 3))$. More generally, in powers of the cyclic
+group of order $3^m$ we force four consecutive terms with a step of order $3^m$,
+for each fixed $m\ge2$. The first and last terms have the same residue modulo
+three. We test these two terms by functions on one fibre and the other two by
+functions on the whole group. A rank estimate then bounds the number of
+progressions inside fibres. We also extend Karam's theorem modulo four to
+steps of full order in powers of $\Z/2^m\Z$, and treat four indices in two pairs
+of residue classes or in three classes at general prime powers.
+
+Write $\Z_q=\Z/q\Z$ and let $r_k(\Z_q^n)$ denote the largest size of a subset
+without $k$ \emph{distinct} terms in arithmetic progression. Our principal bound is
+\[
+                r_4(\Z_9^n)\le 9^n\exp\left(-\frac{n}{16000\log 3}\right).
+\]
+A nonzero step in $\Z_9^n$ has order three or nine. A step of order three makes
+the last term equal to the first. The problem is therefore to force order nine.
+
+For a prime power $q=p^m$ call $d\in\Z_q^n$ \emph{primitive} if it has additive
+order $q$, equivalently if $d\bmod p\ne0$. Write $\rho(A)=|A|/q^n$. All logarithms
+are natural, and $n\ge1$ unless otherwise specified.
+
+\begin{theorem}[Three residue classes]\label{th:main}
+Let $p$ be an odd prime, $q=p^m$ with $m\ge1$, and let $a,b$ be integers with
+$a\not\equiv0,1\pmod p$ and $b\equiv0\pmod p$. If $A\subseteq\Z_q^n$ contains
+no tuple
+\[
+             x,\qquad x+d,\qquad x+ad,\qquad x+bd
+             \qquad\text{with $d$ primitive,}
+\]
+then $\rho(A)\le\exp(-c_m n)$, where
+\[
+    c_1=\frac{p-1}{6(p+1)},\qquad
+    c_m=\frac{3c_{m-1}}{50(q^2-1)\log(q/p)}
+          \quad(m\ge2).
+\]
+\end{theorem}
+
+Given four distinct indices in $\Z_q$ occupying exactly three classes modulo $p$,
+put the repeated class first and last. Translate the first index to zero and divide
+by the new second index, a unit. This gives the stated form and preserves the
+order of the step. The theorem allows $b=0$ modulo $q$, so that the inductive
+statement still applies when the two endpoints coincide after reduction.
+
+Taking $p=3$, $a=2$, $b=3$ gives the four consecutive indices. At $q=9$,
+$c_2=1/(16000\log 3)>1/17600$. By partitioning into cosets of a subgroup
+isomorphic to $\Z_9^n$ we also obtain
+$r_4(\Z_N^n)\le N^n\exp(-n/(16000\log 3))$ whenever $9\mid N$.
+This last argument only forces a step of order nine.
+
+\lead{Why the residue classes matter.}
+Modulo three the four indices read $0,1,2,0$. Inside any one fibre of reduction
+modulo three, the last term of a progression in $\Z_9^n$ then repeats the first.
+The proof uses the number of these shorter configurations to force a progression
+that leaves the fibre.
+
+\newpage
+\lead{Previous bounds.}
+For three terms, the work of Croot, Lev and Pach \cite{CLP} and of Ellenberg
+and Gijswijt \cite{EG} gives an exponential saving for every modulus $N\ge3$
+\cite[(1.2)]{PP}. Pach and Palincza \cite[Corollary~1.3]{PP} obtained such a
+saving for $k\in\{4,5,6\}$ when $6\mid N$. Karam \cite[Theorem~1.1]{K} proved
+$r_4(\Z_4^n)\le3\e^{-n/200}4^n$. This covers $4\mid N$ by cosets, and
+Cartesian powers remove the factor three at modulus four.
+
+Li \cite[Section~1 and Theorem~1.1]{Li} considers prime powers under exclusion
+of all nonzero steps, even if terms repeat. At modulus nine this would already
+exclude every nonconstant three-term progression inside every residue fibre.
+The subgroup $3\Z_9^n$ contains many such progressions and no four distinct
+consecutive terms. We do not use Li's bound.
+
+\lead{Two pairs.}
+For powers of two the indices $0,1,2,3$ occupy two residue classes with two
+indices in each. In this case an explicit estimate is available without the
+recursion of Theorem~\ref{th:main}.
+
+\begin{theorem}[Two residue classes]\label{th:cyclic}
+Let $p$ be prime, $m\ge2$, $q=p^m$ and $h=q/p$. Suppose $I$ consists of four indices in $\Z_q$, two in each of two residue classes modulo $p$. If $A\subseteq\Z_q^n$ contains no set
+\[
+                         \{x+i d:i\in I\}
+                        \quad\text{with $d$ primitive,}
+\]
+then for every $n\ge1$
+\[
+             \rho(A)\le \exp\left(-\frac{\kappa_p\,n}{h^2-1}\right),
+             \qquad \kappa_2=\frac1{100},\quad
+             \kappa_p=\frac{(\sqrt p-1)^2}{10}\ \text{ for odd }p .
+\]
+More precisely $\rho(A)\le\exp(-6\delta^2n/(h^2-1))$ for every $\delta$ that is admissible for $q$ in the sense of Section~\ref{sec:est}. Table~\ref{tab:rates} lists admissible values for small $q$. For $q=4$ this gives $\rho(A)\le\exp(-121n/20000)$.
+\end{theorem}
+
+For $q=2^m$ and $I=\{0,1,2,3\}$ the first bound is $\rho(A)\le\exp(-n/(25(q^2-4)))$. The four points lie on a line with $q$ points. The bound leaves open whether one can force a fifth consecutive term for $q\ge8$.
+
+\smallskip
+\noindent\begin{minipage}[c]{.735\textwidth}\setlength{\parskip}{4.4pt}
+\lead{Example.} In $\Z_4^n$ a copy of $\{0,1,2,3\}$ with a primitive step is a coset of a cyclic subgroup of order four. Figure~1 shows ten points of $\Z_4^2$ that contain no such coset. Ten is the maximum. Elsholtz and Pach found the largest such sets for $n\le4$, of sizes $3$, $10$, $36$ and $128$ \cite[Theorem~3.5]{EP}. The preimage of the ten points in $\Z_8^2$ has $40$ points. It contains no four terms $x,x+d,x+2d,x+3d$ with $d$ of order eight, although it contains progressions of four distinct terms with a step of order four. Thus avoiding primitive copies is a weaker condition than avoiding every four-term progression with distinct terms. Theorem~\ref{th:cyclic} bounds such sets in every dimension. The first bound for $q=8$ is $\e^{-n/1500}$.
+\end{minipage}\hfill
+\begin{minipage}[c]{.215\textwidth}\centering
+\begin{tikzpicture}[x=.6cm,y=.6cm,font=\footnotesize]
+  \foreach \i in {0,1,2,3} {
+    \node[note] at (\i,-.8) {$\i$};
+    \node[note] at (-.8,\i) {$\i$};
+  }
+  \foreach \i/\j in {0/0,0/1,0/2,1/1,2/1,3/3} \draw[note,line width=.5pt] (\i,\j) circle (2.6pt);
+  \foreach \i/\j in {1/0,2/0,3/0,3/1,1/2,2/2,3/2,0/3,1/3,2/3} \fill (\i,\j) circle (3.6pt);
+\end{tikzpicture}\par\vspace{2pt}
+{\small\color{note}\textbf{Figure 1.}\enspace The ten points, solid\par}
+\end{minipage}
+\smallskip
+
+
+\lead{The two contractions.}
+For three classes the residues are $r,s,t,r$. The middle two terms each carry a
+global polynomial, which controls the dependence of coefficients on $s$ and $t$.
+Sections~\ref{sec:digits} and~\ref{sec:three} prove Theorem~\ref{th:main}.
+For two classes one can work with two local pairs in the manner of Karam.
+From $m=3$ onwards the pairs can interact even within a fibre. Opposite pivots
+and weighted digit degrees handle this in Sections~\ref{sec:pivot}--\ref{sec:est}.
+
+\newpage
+\parthead{Digit degrees and the first modulus}\label{sec:digits}
+For $\ell=p^j$ with $j\ge1$ write the coordinates of a word in $\Z_\ell^n$ in base $p$, the lowest digit first.
+Every $\F_p$-valued function on these digits has a unique polynomial representative
+with each exponent at most $p-1$, by interpolation. Give a digit in position $i$ weight
+$p^i$, starting at $i=0$. Use weighted degree throughout and write $W_\ell=(\ell-1)n$ for
+the weight of the top monomial. Reducing powers using $X^p=X$ cannot increase weight.
+See Speyer \cite{S16} for this filtration in the three-term problem.
+
+\lead{Summation.}
+Over $\F_p$, the sum of $x^e$ over $x\in\F_p$ vanishes unless $e$ is a
+\emph{positive} multiple of $p-1$. In particular a polynomial in all the digits of a word
+summing to a nonzero value must have weight at least $W_\ell$. One may use this test
+before reducing a product.
+
+\lead{Substitution.}
+In an integer linear combination of words plus a constant, a digit of the output
+in position $j$ has degree at most $p^j$. For an input multiplied by a multiple of $p$,
+one may charge all its digits $p$ times their usual weights. Indeed, for the value $L$
+in one coordinate the output digit is
+\[
+                  [T^{p^j}](1+T)^L\quad\text{over }\F_p .
+\]
+This follows by factoring according to the digits of $L$ and using
+$(1+T)^{p^i}=1+T^{p^i}$. For an input digit $v$ of weight $p^i$ with multiplier $c$,
+its factor is
+\[
+      (1+T^{p^i})^{cv}
+         =\sum_{e=0}^{p-1}\binom{v}{e}\big((1+T^{p^i})^c-1\big)^e .
+\]
+The coefficient polynomial $\binom ve$ has degree $e$. Each such power costs at least
+$ep^i$ in the series, or $ep^{i+1}$ if $p\mid c$. Negative multipliers are legitimate
+in formal series, or may be replaced by congruent nonnegative integers modulo $p^{j+1}$.
+The same argument applies when an input is just one residue digit.
+
+\lead{Tails.} Let $\eta>0$.
+The weight of a uniform reduced monomial is the sum of $n$ independent uniform
+variables on $0,\dots,\ell-1$, by base-$p$ expansion. For a single such variable $X$,
+Euler's product for $\sinh$ and $\sum_{k\ge1} k^{-2}=\pi^2/6$ give
+\[
+ \mathbb E\e^{\lambda(X-(\ell-1)/2)}
+ =\frac{\sinh(\ell\lambda/2)}{\ell\sinh(\lambda/2)}
+ =\prod_{k\ge1}\left(1+\frac{(\ell^2-1)\lambda^2}{4\pi^2k^2+\lambda^2}\right)
+ \le\exp\left(\frac{(\ell^2-1)\lambda^2}{24}\right).
+\]
+By symmetry and Markov's inequality with $\lambda=12\eta/(\ell^2-1)$, each tail at
+distance $\eta n$ from $W_\ell/2$ contains at most
+\begin{equation}\label{eq:tail}
+             \ell^n\exp\left(-\frac{6\eta^2 n}{\ell^2-1}\right)
+\end{equation}
+monomials, including equality at the cut.
+
+\lead{Base case.}
+For Theorem~\ref{th:main} at $m=1$ use the cap-set argument \cite{EG,T}. On $A^3$ the polynomial
+$\prod_{i=1}^n(1-(y_i-(1-a)x_i-a z_i)^{p-1})$ is the diagonal indicator since $b=0$ in $\F_p$. Every monomial has degree at most $W_p/3$ in some word. Group by
+that word and its monomial. By \eqref{eq:tail} there are at most $3p^n\e^{-c_1 n}$
+groups. Each is a function of one word times a function of the other two.
+
+If the three directions have $k_1,k_2,k_3$ groups, annihilate the first direction by
+summing against a vector orthogonal to its $k_1$ factors, nonzero in at least
+$|A|-k_1$ positions. Such a vector exists by prescribing ones in pivot columns of
+a basis of the orthogonal space. The resulting diagonal matrix has rank at most
+$k_2+k_3$. Thus $|A|\le3p^n\e^{-c_1 n}$. Applying this to $A^j$ and taking
+$j$th roots removes the factor three, since any primitive step projects to a primitive
+step in some block.
+
+\newpage
+\parthead{Three residue classes}\label{sec:three}
+\lead{Example.} Modulo nine, write $x=r+3w$ and $x+d=s+3z$. Then
+$x+3d=r+3(w+s-r)$, while $x+2d=2s-r+3(2z-w)$ has a possible carry from $2s-r$.
+The substitution rule controls it by working on the whole word.
+
+Fix $m\ge2$, and set $h=q/p$, $H=\Z_h^n$, $G=\Z_q^n$, $R=\F_p^n$,
+$N=h^n$ and $P=p^n$. Use integer representatives $0,\dots,p-1$ for residues.
+For $r\in R$ let $B_r=\{w\in H:r+pw\in A\}$ and $b_r=|B_r|$.
+
+For $B\subseteq H$ let $T(B)$ count the ordered pairs $(w,z)\in B^2$ with
+$(1-a)w+az,(1-b)w+bz\in B$. We include all steps, even zero.
+Write $\mu(B)=T(B)/(N|B|)$ when $B\ne\emptyset$ and $\mu(\emptyset)=0$.
+
+\begin{proposition}\label{pr:count}
+Under the avoidance hypothesis of Theorem~\ref{th:main},
+\[
+       \frac1P\sum_{r\in R}\mu(B_r)\le\e^{-\tau n},
+          \qquad \tau=\frac3{50(q^2-1)}.
+\]
+\end{proposition}
+
+\lead{Proof.}
+Choose $\epsilon=1/10$, $\delta=\epsilon/p$. Let $\U_r$ be the space of functions on $H$
+supported on $B_r$ of degree at most $W_h/2+\delta n$. Let $\V$ be the space of functions
+on $G$ supported on $A$ of degree at most $W_q/2+\epsilon n$. Each omitted high coefficient
+imposes at most one linear condition on the values on the support. By \eqref{eq:tail},
+since $p^2(h^2-1)\le q^2-1$,
+\[
+ b_r-\dim\U_r\le N\e^{-\tau n},
+ \qquad |A|-\dim\V\le PN\e^{-\tau n}.
+\]
+
+For $F,J\in\V$ form a vector $\Phi(F,J)$ of bilinear forms, one on
+$\U_r\times\U_r$ for every $r$. Its value on $f,g\in\U_r$ is
+\begin{equation}\label{phi}
+ \Phi(F,J)_r(f,g)=
+  \sum_{w\in H,\ Z\in G} f(w)g\big((1-b)w+(b/p)(Z-r)\big)\,
+                    F(Z)J\big((1-a)(r+pw)+aZ\big).
+\end{equation}
+The argument of $g$ is taken modulo $h$, that of $J$ modulo $q$. For $x=r+pw$ and
+$d=Z-x$, these are the suffix of $x+bd$ and the full word $x+ad$, respectively.
+Karam contracts two pairs within their respective fibres \cite[Definition~1.2]{K}.
+Here the middle functions $F,J$ each have a single degree bound on the whole
+group. Giving each of their restrictions a separate suffix degree bound would
+leave the coefficients free to vary with the residue, invalidating the count below.
+
+\lead{Dimension estimate.}
+Let $L$ be the span of the vectors \eqref{phi} as $F,J$ vary.
+We claim that $\dim L\le(80/27)^n\le P\e^{-\tau n}$.
+Write $U,V$ for reduced monomials on $H,G$ of weights $u,v$ and $D$ for a reduced
+residue monomial of degree $d_0$. Expanding the two products in \eqref{phi} separately gives
+\begin{align*}
+ f(w)g\big((1-b)w+(b/p)(Z-r)\big)
+     &= \sum_V P^{f,g}_{r,V}(w)V(Z),\\
+ F(Z)J\big((1-a)(r+pw)+aZ\big)
+     &= \sum_{D,U} D(r)U(w)Q^{F,J}_{D,U}(Z).
+\end{align*}
+The first expansion holds at fixed $r$. In the second, $r$ varies and $w$ has
+multiplier divisible by $p$. The substitution rule gives
+\[
+ \deg P^{f,g}_{r,V}\le W_h+2\delta n-v,
+ \qquad
+ \deg Q^{F,J}_{D,U}\le W_q+2\epsilon n-d_0-pu .
+\]
+
+
+\newpage
+For each triple $(D,U,V)$ the contribution is a vector of bilinear forms times a scalar,
+\[
+       \left(D(r)\sum_{w\in H} P^{f,g}_{r,V}(w)U(w)\right)_{r\in R}
+                \ \cdot\ \sum_{Z\in G} Q^{F,J}_{D,U}(Z)V(Z).
+\]
+In the vector, $f,g$ are the two arguments of its $r$th form. Only the scalar depends on
+$F,J$. In particular the arbitrary variation of the local functions with $r$ does not
+cost an extra dimension. By the summation test a nonzero contribution requires
+\[
+               v-u\le2\delta n,\qquad d_0+pu-v\le2\epsilon n.
+\]
+Adding twice the first inequality to the second and using $p\ge3$ gives
+\[
+        d_0+u+v\le d_0+(p-2)u+v\le(4\delta+2\epsilon)n\le n/3.
+\]
+Each word contributes in each coordinate at most one monomial of each integer weight.
+Thus, with $t=1/10$, the number of triples is at most
+\[
+       \big[t^{-1/3}(1-t)^{-3}\big]^n
+       =\big[10^{1/3}(10/9)^3\big]^n < (80/27)^n .
+\]
+Indeed, weight each triple by $t^{d_0+u+v}$ and sum three geometric series per
+coordinate. Use $10^{1/3}<54/25$ and
+$80/27<3(1-3/4000)\le p\e^{-\tau}$, since $q\ge9$.
+
+\lead{Isolating a single block.}
+Under the avoidance hypothesis, every nonzero summand of \eqref{phi} has $Z\equiv r\pmod p$.
+Then the argument of $J$ also has residue $r$. Writing $F_r(z)=F(r+pz)$ and similarly
+for $J$, we get
+\begin{equation}\label{block}
+ \Phi(F,J)_r(f,g)=\sum_{w,z\in H} f(w)F_r(z)
+                  J_r\big((1-a)w+az\big)g\big((1-b)w+bz\big).
+\end{equation}
+Order $R$ arbitrarily. Denote by $\V_r^+$ the possible restrictions $F_r$ for
+$F\in\V$ zero on all earlier fibres. Define $\V_r^-$ by requiring zero on all later
+fibres. For either sign put $d_r^\pm=b_r-\dim\V_r^\pm$. Each restriction map has kernel the next space in the filtration by vanishing on successive fibres. Thus the dimensions telescope and
+\[
+             \sum_r d_r^\pm=|A|-\dim\V\le PN\e^{-\tau n}.
+\]
+Call $r$ detectable if \eqref{block} is nonzero for some $f,g\in\U_r$,
+$F_r\in\V_r^+$ and $J_r\in\V_r^-$. Lift these restrictions to their defining global
+functions. By \eqref{block}, every other component is zero because one of the two restrictions vanishes there. These vectors are independent for distinct
+detectable $r$, so at most $P\e^{-\tau n}$ residues are detectable.
+
+\lead{Rank inside one fibre.}
+On the full spaces of functions on $B_r$, the matrix of \eqref{block} with rows
+$(w,z)$ and columns $((1-a)w+az,(1-b)w+bz)$ is a partial permutation matrix.
+Its rank is exactly $T(B_r)$, since the determinant $b-a$ is a unit modulo $h$.
+This is the permutation argument of Karingula and Lovett \cite[\S3.1]{KL}.
+
+For an undetectable $r$ the bilinear form vanishes on
+$(\U_r\otimes\V_r^+)\times(\V_r^-\otimes\U_r)$, since pure tensors span.
+Restriction loses at most the two codimensions added together. Each tensor-product
+codimension is at most $b_r$ times the sum of the two factor codimensions. Thus
+\[
+          T(B_r)\le b_r\big(2N\e^{-\tau n}+d_r^++d_r^-\big).
+\]
+Divide by $Nb_r$ when $b_r>0$. The undetectable residues contribute at most
+$4P\e^{-\tau n}$ to $\sum_r\mu(B_r)$. For detectable residues use $\mu(B_r)\le1$,
+giving at most $P\e^{-\tau n}$ more. Apply this bound to $A^j$. Avoidance persists
+and $\mu$ multiplies on products since all steps count. The mean is raised to the $j$th power. Taking $j$th roots and letting $j\to\infty$ gives the claim. \myend
+
+\newpage
+\lead{Proof of Theorem~\ref{th:main}.}
+Assume the result at modulus $h$ with the same integer indices, and write
+$c=c_{m-1}$. Pach and Palincza \cite[\S3]{PP} use a supersaturation bound in their
+fibre argument. Here we obtain the needed estimate by sampling translates of
+free direct summands and deleting configurations.
+
+Fix $0\le k\le n$. Take a uniform invertible linear image of the first $k$ coordinate
+directions in $H$ and translate by an independent uniform word. Each point has
+probability $h^k/N$ of being in the resulting copy of $\Z_h^k$. For a fixed ordered
+pair with primitive difference, the probability that both points lie there is
+\[
+    \frac{h^k}{N}\frac{h^k-(h/p)^k}{h^n-(h/p)^n}\le\left(\frac{h^k}{N}\right)^2 .
+\]
+Indeed the linear group acts transitively on primitive words, since a unit coordinate
+allows completion to a basis. The fraction counts primitive differences in the summand
+relative to all such differences in $H$. For $k=0$ the numerator is zero. Primitivity
+is preserved in both directions by the embedding, as is the configuration.
+
+Intersect $B\subseteq H$ with the sampled copy. For each ordered configuration
+with primitive difference in the intersection, delete one of its points if still present. The remaining set has size at most $h^k\e^{-ck}$ by induction,
+also valid trivially at $k=0$. Only primitive pairs enter the expectation, and there are at most $T(B)$ of them.
+Thus
+\[
+        |B|\frac{h^k}{N}\le h^k\e^{-ck}+T(B)\left(\frac{h^k}{N}\right)^2.
+\]
+Write $\alpha=|B|/N$ and $\beta=c/\log h$. Dividing by $h^k$ gives
+\[
+       \alpha\le\e^{-ck}+\alpha\,h^k\mu(B).
+\]
+We deduce $\alpha\le\mu(B)^\beta$. This is immediate for the empty set.
+Otherwise $1/N\le\mu(B)\le1$, by counting zero steps. If $\mu(B)\le1/2$, take
+$k=\lfloor\log(1/(2\mu(B)))/\log h\rfloor$, which lies in $[0,n]$. Absorbing
+the second term gives
+$\alpha\le2\e^c(2\mu(B))^\beta$.
+This inequality holds trivially when $\mu(B)>1/2$. Apply it in dimension $jn$ to
+$B^j$ and take $j$th roots. Both $\alpha$ and $\mu$ multiply, so the constant
+disappears as $j\to\infty$.
+
+Since $0<c\le c_1<1<\log h$, we have $0<\beta<1$. Concavity and
+Proposition~\ref{pr:count} now give
+\[
+        \rho(A)\le\frac1P\sum_r\mu(B_r)^\beta
+        \le\left(\frac1P\sum_r\mu(B_r)\right)^\beta
+        \le\e^{-\tau\beta n}.
+\]
+Here $\tau\beta=c_m$, as required. \myend
+
+\lead{Lower bound at nine.}
+Elsholtz and Pach \cite[Theorem~3.13]{EP} give a lower construction of exponential
+base seven. In their proof at modulus nine one can fix just the number of occurrences
+of one symbol. Translate their alphabet to $D=\{0\}\cup\Z_9^\times$. Take all words
+in $D^n$ with exactly $t$ zeros. If $x,x+d,x+2d,x+3d$ all belong to this set,
+then wherever $x$ is zero, $x+3d$ is a multiple of three in $D$, hence zero.
+At such a coordinate $d$ is divisible by three and both middle terms must also
+be zero. The four zero sets therefore coincide. A unit coordinate of $d$ would
+make exactly one of the first three terms zero modulo three, a contradiction.
+Taking a mode of the binomial distribution with parameters $n,1/7$ gives
+\[
+      r_4(\Z_9^n)\ \ge\ \max_t \binom nt 6^{n-t}\ \gg\ 7^n/\sqrt n
+\]
+by Stirling's formula. The upper and lower exponential bases remain far apart.
+
+\newpage
+\parthead{Two pivots in each residue class}\label{sec:pivot}
+We now prove Theorem~\ref{th:cyclic}. Karingula and Lovett \cite[Theorem~3]{KL} show that any tensor supported exactly on the four-term progressions of a finite abelian group, including repetitions, has maximal slice rank. Here and in Section~\ref{sec:three} the upper bound concerns an image obtained by contracting functions of restricted degree. Throughout Sections~\ref{sec:pivot}--\ref{sec:est} the letters $a,b$ refer to the two within-class shifts below. Choose two indices in different classes. Their difference is a unit, so an invertible affine change of index puts the four indices in the form $0,1,pa,1+pb$ with integers $a,b$. This multiplies the step by a unit and preserves its order. Our four points are
+\[
+             X,\quad Y,\quad X'=X+pa(Y-X),\quad Y'=Y+pb(Y-X),
+\]
+and the step is primitive exactly when $X\not\equiv Y$ modulo $p$. Write $X=r+pw$ and $Y=s+pz$ with residues $r,s\in\{0,\ldots,p-1\}^n$ and suffixes $w,z\in\Z_h^n$. Each output has the residue of its input. The suffixes of the outputs are
+\begin{equation}\label{eq:map}
+ \begin{aligned}
+ w'&=w+a(s-r)+pa(z-w),\\
+ z'&=z+b(s-r)+pb(z-w)
+ \end{aligned}
+ \qquad\text{in }\Z_h^n .
+\end{equation}
+Here $s-r$ is the difference of the integer representatives. A suffix has base-$p$ digit vectors in layers $0,\ldots,m-2$. When $r=s$, formula \eqref{eq:map} shows that $w'\equiv w$ and $z'\equiv z$ modulo $p$. If moreover $w\equiv z$ modulo $p^j$, then $w'\equiv w$ and $z'\equiv z$ modulo $p^{j+1}$.
+
+The proof never uses that the two indices in a class are distinct. If $pa\equiv0$ and $pb\not\equiv0$ modulo $q$, the configuration consists of the three points $X,Y,Y'$. For $p=2$ and $b=-1$ this is a three-term progression with a primitive step. For $q=4$ its terms are distinct, and this is the setting of Croot, Lev and Pach \cite{CLP}. For $q=8$ Petrov and Pohoata \cite{PPo} assume absence of three distinct terms even for steps of order four. The four-term parameters below are designed for two pairs. In particular, the row for $q=9$ in Table~\ref{tab:rates} applies to $\{0,1,3,4\}$ and does not give a bound for $\{0,1,2,3\}$.
+
+\begin{lemma}[Opposite pivots]\label{lem:pivot}
+Let $U$ be a subspace of the functions from a finite totally ordered set $\Lambda$ to a field. If $2\dim U>|\Lambda|$, there exist $x_0\in\Lambda$ and $f,g\in U$ with
+\[
+        f(x_0)=g(x_0)=1,\qquad
+        f(x)=0\ \text{ for }x<x_0,\qquad g(x)=0\ \text{ for }x>x_0.
+\]
+\end{lemma}
+\lead{Proof.} The least elements of the supports of the nonzero members of $U$ form a set of size $\dim U$. These are the pivot columns of a row reduction with the columns in increasing order. The greatest elements of the supports form another set of size $\dim U$. The two sets meet, since their sizes add up to more than $|\Lambda|$. Take $x_0$ in both and normalise. \myend
+
+A related fact, that a space of functions of dimension $d$ contains one with at least $d$ nonzero values, is a step in the proof of Ellenberg and Gijswijt \cite[Theorem~4]{EG}, recorded as \cite[Lemma~5.2]{PPo}.
+
+Order $\Z_h^n$ lexicographically by whole digit vectors, the layer of least significance first, using any fixed total order on $\{0,\ldots,p-1\}^n$ within a layer. For a residue $r$ put $A_r=\{w:r+pw\in A\}$. The lemma will be applied to a space of functions on $\Z_h^n$ that vanish outside $A_r$, viewed as functions on $A_r$. Its two functions then satisfy the conditions of the lemma on all of $\Z_h^n$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[pale,line width=.65pt] (0,.34)--(10.4,.34) (0,-.34)--(10.4,-.34);
+  \draw[very thick] (4.65,.34)--(10.4,.34) (0,-.34)--(4.65,-.34);
+  \draw[note,dashed] (4.65,-.68)--(4.65,.68);
+  \fill (4.65,.34) circle (2pt) (4.65,-.34) circle (2pt);
+  \node[left] at (0,.34) {$f_r$};
+  \node[left] at (0,-.34) {$g_r$};
+  \node[above] at (4.65,.65) {$t_r$};
+  \node[above,font=\footnotesize\sffamily] at (7.58,.36) {possible support};
+  \node[below,font=\footnotesize\sffamily] at (2.28,-.36) {possible support};
+  \node[font=\footnotesize\sffamily,note] at (11.3,0) {$\Z_h^n$ in order};
+\end{tikzpicture}
+\end{center}
+
+\parthead{A matrix with a single surviving diagonal summand}\label{sec:matrix}
+A function of the digits of a suffix is a unique reduced polynomial over $\F_p$, with every exponent at most $p-1$. Give a digit in layer $j$ weight $p^j$. The largest weight of a reduced monomial is
+\[
+                     W=(p-1)n\sum_{j=0}^{m-2}p^j=(h-1)n.
+\]
+For $\delta>0$ let $D=W/2+\delta n$ and let $E$ be the number of reduced monomials of weight greater than $D$. By \eqref{eq:tail} with $\ell=h$,
+\[
+                         E\le h^n\e^{-6\delta^2 n/(h^2-1)} .
+\]
+
+Let $R=\{r:|A_r|>2E\}$. For $r\in R$ let $U_r$ be the space of functions of weighted degree at most $D$ that vanish outside $A_r$. Vanishing of the coefficient of each monomial of weight above $D$ is one linear condition on the $|A_r|$ values, so $\dim U_r\ge|A_r|-E>|A_r|/2$. Lemma~\ref{lem:pivot} gives a pivot $t_r\in A_r$ and $f_r,g_r\in U_r$. Following Karam \cite[Definition~1.2]{K}, form the matrix over $\F_p$ with rows and columns indexed by $R$ and entries
+\begin{equation}\label{eq:matrix}
+      M(r,s)=\sum_{w,z\in\Z_h^n}
+          f_r(w)\,g_r(w')\,f_s(z)\,g_s(z'),
+\end{equation}
+where $w',z'$ are given by \eqref{eq:map}. A nonzero summand has $w,w'\in A_r$ and $z,z'\in A_s$, so all four points lie in $A$. For $r\ne s$ this is a forbidden copy. Hence all off-diagonal entries vanish.
+
+On the diagonal a nonzero summand requires
+\[
+                  w\ge t_r\ge w',\qquad z\ge t_r\ge z'.
+\]
+By \eqref{eq:map} the first digit vectors of $w$ and $w'$ coincide. In the lexicographic order they then coincide with the first digit vector of $t_r$. The same holds for $z$ and $z'$. Suppose $w,w',z,z'$ all agree with $t_r$ modulo $p^j$. Then $w\equiv z$ modulo $p^j$, so $w'\equiv w$ and $z'\equiv z$ modulo $p^{j+1}$, and the inequalities force the next digit vector of all four to be that of $t_r$. By induction the only nonzero summand is $w=z=t_r$, with value one. No cancellation is used, so the argument is the same in every characteristic and for unrelated $a,b$.
+
+Thus $M$ is the identity matrix of size $|R|$. A fibre outside $R$ has at most $2E$ points and any fibre has at most $h^n$. Therefore
+\begin{equation}\label{eq:split}
+             \rho(A)\le \frac{2E}{h^n}+\frac{\rk M}{p^n}.
+\end{equation}
+
+\parthead{The cost of a carry}\label{sec:carry}
+\begin{lemma}\label{lem:carry}
+Fix $r$ and regard each digit of $w'$ in \eqref{eq:map} as a reduced polynomial over $\F_p$ in the digits of $w$, $z$ and $s$. Give a digit of $w$ in layer $i$ weight $p^i$, a digit of $z$ in layer $i$ weight $p^{i+1}$, and a digit of $s$ weight one. Then every digit of $w'$ in layer $j$ has weighted degree at most $p^j$. The same holds for $z'$ with $s$ fixed, after swapping $w,z$ and $r,s$ and replacing $a$ by $-b$.
+\end{lemma}
+\lead{Proof.} In each coordinate $w'=(1-pa)w+pa z+a(s-r)$. The substitution rule of Section~\ref{sec:digits} gives the stated weights, since the multiplier of $z$ is divisible by $p$. The other shift follows by symmetry. \myend
+
+The digit of $z$ in the top layer $m-2$ does not occur in $w'$ at all, because its coefficient $ap^{m-1}$ vanishes modulo $h$.
+
+\lead{Example.} Take $q=8$, $a=1$ and a coordinate with $r=0$. Then $w'=s+3w+2z$ modulo four. With $w=w_0+2w_1$ and $z=z_0+2z_1$ the two digits of $w'$ are
+\[
+      w'_0=w_0+s,\qquad w'_1=w_1+z_0+w_0+w_0s
+\]
+over $\F_2$. The carry $w_0s$ has weight two, the largest value allowed in layer one, and $z_1$ does not occur.
+
+Weighting a digit in layer $j$ by $p^j$ is standard. By Lucas's theorem the digit of $L$ in layer $j$ is $\binom{L}{p^j}$ modulo $p$, and if the Witt vector coordinate of index $j$ has weight $p^j$, the coordinate of index $j$ of a sum is homogeneous of weight $p^j$ in the coordinates of the summands. Speyer \cite{S16} compares the binomial coefficients of Naslund and Sawin, his own Witt vectors and the group ring version of Petrov \cite{P16}, three forms of one argument for three-term progressions modulo prime powers. Here we use that multiplication by $p$ moves each digit up one layer. This gives the cross weights of Table~1, where a digit of the other input costs $p$ times its own weight. The rest of this section shows how they enter the contraction.
+
+\begin{center}\small
+\refstepcounter{table}\label{tab:weights}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & digit of $w$ in layer $i$ & digit of $z$ in layer $i$ & foreign residue\\
+\midrule
+first factor $f_r(w)\,g_r(w')$ & $p^i$ & $p^{i+1}$ & $s$ at weight $1$\\
+second factor $f_s(z)\,g_s(z')$ & $p^{i+1}$ & $p^i$ & $r$ at weight $1$\\
+\bottomrule
+\end{tabular}
+\figtext{\centering\textbf{Table 1.}\enspace Weights of the variables in the two factors of a summand of \eqref{eq:matrix}. Each factor has weighted degree at most $2D$.}
+\end{center}
+
+Substituting the digits of $w'$ into $g_r$ gives a polynomial of weighted degree at most $D$ in the weights of Lemma~\ref{lem:carry}. So the first factor $f_r(w)g_r(w')$ has weighted degree at most $2D$. Write $w^U$ for the reduced monomial in the digits of $w$ with exponent vector $U$, of weight $\wt(U)$ in the original weights, and $|S|$ for the sum of the exponents of a monomial $s^S$. With $r$ fixed, expand the first factor in the foreign variables $s,z$ only,
+\[
+           f_r(w)\,g_r(w')=\sum_{S,V} P_{r,S,V}(w)\,s^S z^V .
+\]
+Then $P_{r,S,V}$ has weighted degree at most $2D-|S|-p\wt(V)$. In the same way the second factor is a sum of terms $Q_{s,T,U}(z)\,r^T w^U$ with $Q_{s,T,U}$ of weighted degree at most $2D-|T|-p\wt(U)$. For fixed $S,T,U,V$ the contribution to \eqref{eq:matrix} is
+\[
+ \left(r^T\sum_w P_{r,S,V}(w)\,w^U\right)
+ \left(s^S\sum_z Q_{s,T,U}(z)\,z^V\right),
+\]
+a matrix of rank at most one. The sum of a monomial over all values of its variables vanishes unless every exponent is a positive multiple of $p-1$. Such a monomial has weight at least $W$. If neither bracket vanishes, then
+\[
+     W\le2D-|S|-p\wt(V)+\wt(U),\qquad
+     W\le2D-|T|-p\wt(U)+\wt(V).
+\]
+Adding these and using $4D-2W=4\delta n$ leaves only the tuples with
+\begin{equation}\label{eq:slack}
+       |S|+|T|+(p-1)\big(\wt(U)+\wt(V)\big)\le4\delta n .
+\end{equation}
+In these tuples $U$ and $V$ have no digit in the top layer $m-2$, since that digit of the foreign suffix does not occur. For $m=2$ only $U=V=0$ remains.
+
+\parthead{Exponential estimates}\label{sec:est}
+So far $\delta>0$ in the proof of Theorem~\ref{th:cyclic} was arbitrary. Write $E_\delta$ and $R_\delta$ for the quantities $E$ and $R$ of Section~\ref{sec:matrix} at this value. The rank of $M$ is at most the number of tuples in \eqref{eq:slack}. For $0<t<1$ sum $t$ to the power of the left side of \eqref{eq:slack} over all tuples. In each coordinate the weight of a foreign suffix monomial takes each value $0,\ldots,h/p-1$ once, because the top layer is absent. Since $M$ is the identity of size $|R_\delta|$,
+\begin{equation}\label{eq:rank}
+ |R_\delta|=\rk M
+ \le \Big[t^{-4\delta}\,\varphi(t)^2\,\psi(t)^2\Big]^n,\qquad
+ \varphi(t)=\sum_{i=0}^{p-1}t^i,\quad
+ \psi(t)=\sum_{i=0}^{h/p-1}t^{(p-1)i}.
+\end{equation}
+Call $\delta>0$ \emph{admissible} for $q$ if the base in \eqref{eq:rank} is at most $p$ for some $0<t<1$. We prove the second assertion of Theorem~\ref{th:cyclic}, namely
+\[
+   \rho(A)\le\exp\left(-\frac{6\delta^2n}{h^2-1}\right)
+   \qquad\text{for every admissible }\delta. \tag{$\ast$}
+\]
+
+\lead{Bounding $t$.} Let $\delta,t$ be as in the definition and put $\zeta=\log(1/t)$. The mean of $1,t,\ldots,t^{p-1}$ is at least their geometric mean, so $\varphi(t)\ge pt^{(p-1)/2}$. As $\psi\ge1$ we get $p\ge t^{-4\delta}p^2t^{p-1}$, that is, $(p-1-4\delta)\zeta\ge\log p$. Hence $4\delta<p-1$ and
+\[
+  \zeta>\frac{\log p}{p-1}\ge\frac{3}{4(p+1)}>\frac{3\delta}{p^2-1}\ge\frac{3\delta}{h^2-1}.
+\]
+The second inequality is $4(p+1)\log p\ge3(p-1)$, which holds since $12\log2>3$ and $\log p>1$ for $p\ge3$.
+
+\lead{Levels.} Fix an admissible $\delta$ with its $t$ and an integer $K\ge1$. Put $\kappa=6/(h^2-1)$ and $\delta_k=k\delta/K$. By \eqref{eq:rank} with the same $t$,
+\[
+   |R_{\delta_k}|\le p^n\e^{-4(\delta-\delta_k)\zeta n}\qquad(1\le k\le K).
+\]
+The sets $R_{\delta_k}$ increase with $k$. Put $R_{\delta_0}=\emptyset$. A residue $r$ outside $R_{\delta_K}$ has $|A_r|\le2E_\delta$. Any other residue lies in $R_{\delta_{k+1}}\smallsetminus R_{\delta_k}$ for exactly one $0\le k<K$, and then $|A_r|\le2\e^{-\kappa\delta_k^2n}h^n$, by \eqref{eq:tail} when $k\ge1$ and trivially when $k=0$. Summing over the residues,
+\[
+   \rho(A)\le2\e^{-\kappa\delta^2n}
+   +2\sum_{k=0}^{K-1}\exp\Big(-\big(\kappa\delta_k^2+4(\delta-\delta_{k+1})\zeta\big)n\Big).
+\]
+Since $4\zeta\ge2\kappa\delta$, the exponent of the term with index $k$ is at least
+\[
+  \kappa\delta_k^2+2\kappa\delta(\delta-\delta_k)-\frac{4\delta\zeta}{K}
+  =\kappa\delta^2+\kappa(\delta-\delta_k)^2-\frac{4\delta\zeta}{K}
+\]
+times $n$. Therefore $\rho(A)\le(2K+2)\exp(-(\kappa\delta^2-4\delta\zeta/K)n)$.
+
+If $A$ avoids the configuration, so does the Cartesian power $A^N$ in dimension $Nn$. Indeed a primitive step is nonzero modulo $p$ in some block, and the projection to that block is a forbidden copy in $A$. Thus $\rho(A)^N\le(2K+2)\exp(-(\kappa\delta^2-4\delta\zeta/K)Nn)$ for every $N$. Letting first $N$ and then $K$ tend to infinity gives $(\ast)$. With a single level, as in \cite[Section~4]{K}, both terms of \eqref{eq:split} must be small at the same $\delta$, which stops slightly earlier.
+
+\lead{The first bound.} Since $\psi(t)\le1/(1-t^{p-1})$, it suffices for every $m$ to have
+\[
+     t^{-4\delta}\,\varphi(t)^2\,(1-t^{p-1})^{-2}\le p . \tag{$\ast\ast$}
+\]
+For $p=2$ take $\delta=409/10000$ and $t=41/1000$. The logarithm of the left side is less than $0.6867<\log2$, and $6\delta^2>1/100$. For odd $p\ge47$ take $\delta=(\sqrt p-1)/\sqrt{60}$, $x=4\delta$ and $t=x/(x+2)$. As $\varphi(t)\le1/(1-t)$,
+\[
+  t^{-4\delta}\varphi(t)^2\le t^{-x}(1-t)^{-2}
+   =\Big(1+\frac2x\Big)^{x}\Big(1+\frac x2\Big)^{2}
+   <\e^2\Big(1+\frac{\sqrt p-1}{\sqrt{15}}\Big)^{2}\le(0.9999)^2\,p .
+\]
+The last step holds because $\e(1-1/\sqrt{15})<2.017$, $\e/\sqrt{15}<0.702$ and $\sqrt p>6.85$. Moreover $t\le\exp(-2/(x+2))$, so $t^{p-1}\le\exp(-(p-1)/(1+x/2))<\e^{-18}$, since $(y^2-1)/(1+(y-1)/\sqrt{15})$ increases for $y\ge1$ and exceeds $18$ at $y=\sqrt{47}$. This proves $(\ast\ast)$. For odd $p\le43$ the pairs below satisfy $(\ast\ast)$ and $60\delta^2\ge(\sqrt p-1)^2$. In all cases $6\delta^2\ge\kappa_p$, which proves the first bound of Theorem~\ref{th:cyclic}.
+\begin{center}\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lccccccccccccc@{}}
+\toprule
+$p$ & $3$ & $5$ & $7$ & $11$ & $13$ & $17$ & $19$ & $23$ & $29$ & $31$ & $37$ & $41$ & $43$\\
+\midrule
+$\delta$ & $.095$ & $.16$ & $.22$ & $.30$ & $.34$ & $.41$ & $.44$ & $.50$ & $.57$ & $.59$ & $.66$ & $.70$ & $.72$\\
+$t$ & $.14$ & $.24$ & $.30$ & $.37$ & $.40$ & $.45$ & $.47$ & $.50$ & $.53$ & $.54$ & $.57$ & $.58$ & $.59$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Precision of Table~\ref{tab:rates}.} The listed exponents attain at least $99\%$ of the supremum of $6\delta^2/(h^2-1)$ under \eqref{eq:rank}. Set $F(u)=2\log(\varphi(\e^{-u})\psi(\e^{-u}))$. This is convex, since the second derivative of the logarithm of a sum of exponentials is a variance. If $F(v)-vF'(v)>\log p$, the tangent at $v$ shows that every admissible $\delta$ satisfies $4\delta<-F'(v)$. In table order take $\e^{-v}$ equal to
+\[
+  .123631,\ .043507,\ .041344,\ .185158,\ .139735,\ .277290,\ .342583,\ .430430 .
+\]
+The accompanying rational certificates verify the tangent inequalities and $(4\delta)^2\ge .99 F'(v)^2$ for the listed $\delta$.
+
+\begin{center}\small
+\refstepcounter{table}\label{tab:rates}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$q$ & $\delta$ & $t$ & exponent $6\delta^2/(h^2-1)$ & first bound $\kappa_p/(h^2-1)$\\
+\midrule
+$4$   & $11/200$   & $3/25$   & $121/20000=60.5\cdot10^{-4}$ & $33.3\cdot10^{-4}$\\
+$8$   & $26/625$   & $1/25$   & $>6.92\cdot10^{-4}$  & $6.67\cdot10^{-4}$\\
+$16$  & $207/5000$ & $1/25$   & $>1.632\cdot10^{-4}$ & $1.587\cdot10^{-4}$\\
+$9$   & $13/125$   & $19/100$ & $>81.1\cdot10^{-4}$  & $67.0\cdot10^{-4}$\\
+$27$  & $97/1000$  & $7/50$   & $>7.05\cdot10^{-4}$  & $6.70\cdot10^{-4}$\\
+$25$  & $3/16$     & $7/25$   & $>87.8\cdot10^{-4}$  & $63.7\cdot10^{-4}$\\
+$49$  & $129/500$  & $17/50$  & $>83.2\cdot10^{-4}$  & $56.4\cdot10^{-4}$\\
+$121$ & $47/125$   & $43/100$ & $>70.6\cdot10^{-4}$  & $44.7\cdot10^{-4}$\\
+\bottomrule
+\end{tabular}
+\figtext{\centering\textbf{Table 2.}\enspace Admissible values in Theorem~\ref{th:cyclic} for two pairs of residues. At $q=9$ the pattern $\{0,1,3,4\}$ qualifies, while $\{0,1,2,3\}$ requires Theorem~\ref{th:main}. The last column is rounded.}
+\end{center}
+
+\lead{As the prime grows.} Uniformly in $m\ge2$, the supremum of admissible $\delta$ is $(1/(2\e)+o(1))\sqrt p$. Indeed an admissible witness satisfies $\varphi(t)\le\sqrt p$ and $t^{p-1}\le1/p$ by the geometric mean argument above. Hence $\varphi(t)\psi(t)=(1+O(1/p))/(1-t)$. For $x=4\delta$ the minimum of $t^{-x}(1-t)^{-2}$ is
+\[
+    (1+2/x)^x(1+x/2)^2\sim\e^2 x^2/4
+\]
+as $x\to\infty$, attained at $t=x/(x+2)$. This gives the upper estimate. For the lower estimate take $x=(2/\e-\eps)\sqrt p$ with fixed $0<\eps<2/\e$ and the minimising $t$. Then $t^{p-1}=o(1)$ and the base in \eqref{eq:rank} divided by $p$ tends to $(1-\e\eps/2)^2<1$. Thus the leading coefficient supplied by \eqref{eq:tail} and \eqref{eq:rank} is $6\delta^2\sim 3p/(2\e^2)$ at the optimum.
+
+\lead{Keeping the exact tail.} For the same admissible $\delta,t$ one can also use any $0<\lambda\le4\zeta$ to obtain
+\[
+   \rho(A)\le\e^{-cn},\qquad
+   c=\lambda\delta-L(\lambda),\qquad
+   L(\lambda)=\log\frac{\sinh(h\lambda/2)}{h\sinh(\lambda/2)} .
+\]
+Indeed Markov's inequality at level $k$ gives the rate $\lambda\delta_k-L(\lambda)$, valid even for the trivial bound at level zero. Adding $4(\delta-\delta_{k+1})\zeta$ gives at least $c-4\delta\zeta/K$, so the same limits apply. At $q=4$, the first row and $\lambda=\log(5/4)$ give $c>0.006061$. The simpler quadratic rate will suffice below.
+
+At modulus four Karam \cite[Section~4]{K} notes that finer entropy estimates could improve the exponent slightly.
+
+\lead{Steps.} Write $H_p(\gamma)=(\gamma\log(p-1)-\gamma\log\gamma-(1-\gamma)\log(1-\gamma))/\log p$ for $0<\gamma<1$, with $H_p(0)=0$.
+
+\begin{corollary}\label{cor:steps}
+Let $q,I$ be as in Theorem~\ref{th:cyclic}, let $A\subseteq\Z_q^n$ and put $c=6\delta^2/(h^2-1)$ for any admissible $\delta$.
+
+\textup{(a)} If $\rho(A)>\e^{-ck}$ for an integer $1\le k\le n$, then the primitive steps of the copies of $I$ in $A$ have at least $(p^n-1)/(p^k-1)$ distinct reductions modulo $p$.
+
+\textup{(b)} For $0<\gamma<1-1/p$, if $A$ contains no copy whose step is nonzero modulo $p$ in more than $\gamma n$ coordinates, then
+\[
+                   \rho(A)\le\exp\big(-c(1-H_p(\gamma))n\big).
+\]
+
+\textup{(c)} Under the hypotheses of \textup{(a)}, for each $1\le j\le m$ the number of distinct primitive steps modulo $p^j$ is at least
+\[
+                p^{(j-1)(n-k)}\,\frac{p^n-1}{p^k-1}.
+\]
+In particular $j=m$ counts the actual steps in $\Z_q^n$.
+\end{corollary}
+
+\lead{Proof.} (a) Some coset of each free rank-$k$ direct summand $H$ has relative density at least $\rho(A)$. Theorem~\ref{th:cyclic} in $H\cong\Z_q^k$ gives a primitive step in $H$. Every $k$-dimensional subspace of $\F_p^n$ is the reduction of such a summand, by lifting an adapted basis. A random such subspace contains a given nonzero vector with probability $(p^k-1)/(p^n-1)$. The expected number of reduced steps it contains is at least one.
+
+(b) The Hamming ball of radius $\gamma n$ has size at most $p^{H_p(\gamma)n}$. To see this, give each coordinate mass $1-\gamma$ at zero and $\gamma/(p-1)$ at each other symbol. Every vector in the ball has mass at least $p^{-H_p(\gamma)n}$. Put $k=\lfloor(1-H_p(\gamma))n\rfloor$. For $k\ge1$, the bound in (a) is at least $p^{n-k}\ge p^{H_p(\gamma)n}$, whereas possible primitive steps in the ball exclude zero. Thus $\rho(A)\le\e^{-ck}$, trivially also for $k=0$. Apply this to $A^N$ and take $N$-th roots. More than $\gamma Nn$ nonzero coordinates in a step would give more than $\gamma n$ in some block, so the hypothesis persists. Let $N$ tend to infinity.
+
+(c) Take $H$ to be the image of the span of the first $k$ coordinate axes under a uniform element of $\mathrm{GL}_n(\Z_q)$. Modulo $p^j$ it has $(p^j)^k-(p^{j-1})^k$ primitive vectors. Every primitive vector in the ambient module has the same chance of membership, since it lifts to a vector with a unit coordinate and hence to a member of a basis over $\Z_q$. Divide by $(p^j)^n-(p^{j-1})^n$ and argue as in (a). \myend
+
+The same three conclusions hold for four distinct indices in Theorem~\ref{th:main} with $c=c_m$. Indeed the only input in (a) and (c) is an avoidance bound in dimension $k$, and (b) then follows as above.
+
+For $\gamma=1/10$ and $I=\{0,1,2,3\}$, the first two rows of Table~\ref{tab:rates} give density thresholds $\e^{-n/312}$ in $\Z_4^n$ and $\e^{-n/2721}$ in $\Z_8^n$ for a step odd in more than $n/10$ coordinates. For three terms over finite fields with step in $S^n$ see \cite{CFP,CLP24}.
+
+\clearpage
+\parthead{Products of patterns}\label{sec:lines}
+When $p\ne3$, the Chinese remainder theorem identifies $\Z_{3q}^n$ with $\Z_q^n\times\F_3^n$. A step of order $3q$ is a pair of a primitive step and a nonzero step. We follow the decomposition into fibres used by Pach and Palincza for six terms modulo six \cite{PP}. They use the supersaturation form of the cap set theorem from the arithmetic removal lemma of Fox and Lov\'asz \cite[Theorem~1]{FL}. It suffices here to average over translates of a fixed subspace.
+
+\begin{proposition}\label{prop:lines}
+Let $q,I$ be as in Theorem~\ref{th:cyclic} with $p\ne3$, and let $c=6\delta^2/(h^2-1)$ with $\delta$ admissible. Suppose $A\subseteq\Z_q^n\times\F_3^n$ contains no set
+\[
+        \{(x+id,\;y+je):i\in I,\ j\in\F_3\}
+        \quad\text{with $d$ primitive and $e\ne0$.}
+\]
+Then, with density taken in $\Z_q^n\times\F_3^n$,
+\[
+      \rho(A)\le1.26\exp\left(-\frac{c\eta}{\log3+\eta}\,n\right),
+      \qquad
+      \eta=\log\left(\frac{3(3/5)^{2/3}}{1+3/5+(3/5)^2}\right)>0.085 .
+\]
+\end{proposition}
+\lead{Proof.} By the theorem of Ellenberg and Gijswijt \cite[Theorem~4]{EG} and the usual count of monomials, a subset of $\F_3^k$ without an affine line has density at most $3\big((1+u+u^2)/(3u^{2/3})\big)^k$ for every $0<u<1$. Cartesian powers remove the factor $3$, so the bound holds without it for every $k$, as recorded in \cite[(1.1)]{PP}. At $u=3/5$ this is $\e^{-\eta k}$.
+
+For an affine line $L\subseteq\F_3^n$, the set of $x\in\Z_q^n$ with $\{x\}\times L\subseteq A$ contains no copy of $I$ with a primitive step. By Theorem~\ref{th:cyclic} its density is at most $\e^{-cn}$.
+
+Choose $x\in\Z_q^n$ uniformly and independently choose a uniform coset $\Pi$ of a fixed $k$-dimensional subspace of $\F_3^n$. The expected number of $y\in\Pi$ with $(x,y)\in A$ is $3^k\rho(A)$. For every fixed $\Pi$ there are $3^k(3^k-1)/6$ lines in it, by counting ordered pairs of distinct points. For each such line $L$ the conditional probability of $\{x\}\times L\subseteq A$ is at most $\e^{-cn}$. Deleting one point from each line present leaves a set without lines in $\Pi$. Hence
+\[
+                 \rho(A)\le \e^{-\eta k}+\frac{3^k-1}{6}\,\e^{-cn}.
+\]
+Since $4\delta<p-1\le h-1$, we have $c<3/8<\log3$. Take $k=\lfloor cn/(\log3+\eta)\rfloor$, allowing $k=0$. Then $k\log3-cn\le-c\eta n/(\log3+\eta)$ and $\eta k\ge c\eta n/(\log3+\eta)-\eta$. The claim follows since $\e^\eta+1/6<1.26$. \myend
+
+\begin{corollary}\label{cor:twelve}
+If $A\subseteq\Z_{12}^n$ contains no arithmetic progression of twelve distinct terms, then
+\[
+                          \rho(A)\le1.26\,\e^{-n/2300}.
+\]
+For $m\ge2$, if $A\subseteq\Z_{3\cdot2^m}^n$ contains no four terms $x,x+d,x+2d,x+3d$ with $d$ of order $3\cdot2^m$, then
+\[
+     \rho(A)\le1.26\exp\left(-\frac{n}{348\,(4^m-4)}\right).
+\]
+\end{corollary}
+\lead{Proof.} By coprimality, cosets of cyclic subgroups of order twelve in $\Z_{12}^n$ are precisely products of a four-point line in $\Z_4^n$ and a line in $\F_3^n$. Apply Proposition~\ref{prop:lines} with $c=121/20000$ to get $c\eta/(\log3+\eta)>1/2300$.
+
+For $q=2^m$ and $I=\{0,1,2,3\}$ every product in the proposition contains $(x,y)+i(d,e)$, $0\le i\le3$, with step of order $3q$. Take $c=1/(25(q^2-4))$ and use $\eta/(25(\log3+\eta))>1/348$. \myend
+
+The qualitative twelve-term conclusion, a case in Kalai's list of problems \cite{Ka}, uses only the known theorems. Karam's $3\e^{-n/200}$ becomes $\e^{-n/200}$ under Cartesian powers and gives $1.26\,\e^{-n/2800}$ here. With the sharper constant of Corollary~\ref{cor:twelve}, passage to cosets yields $r_k(\Z_N^n)\le1.26\,(N\e^{-1/2300})^n$ whenever $12\mid N$ and $3\le k\le12$. For $m=1$ the four-term analogue follows from $r_4\le r_6$ and the estimate $r_6(\Z_6^n)\le5.709^n$ for large $n$ \cite[Theorem~1.2]{PP}. For $m\ge3$ we use the full-order result. Optimising $u$ in place of $3/5$ gives the same factor $1/C_3$ as the removal lemma, where $C_3\approx13.901$ \cite[Theorem~1]{FL}.
+
+\lead{Any fixed number of factors.} Suppose a family of configurations in $G^n$ has avoidance density at most $C\e^{-cn}$ with $G$ finite and $0<c\le\log 2$. Take any fixed pattern $J\subseteq\Z_b$ with $b\ge2$ for which avoiding copies with step of order $b$ in $\Z_b^k$ has density at most $\e^{-\alpha k}$ for all $k\ge1$, with $\alpha>0$. The density of a set in $G^n\times\Z_b^n$ avoiding all products of these configurations with such copies of $J$ is at most
+\[
+       \e^{-\alpha k}+ C b^k\e^{-cn}
+       \le(\e^\alpha+C)\exp\left(-\frac{c\alpha}{\log b+\alpha}n\right),
+       \qquad k=\left\lfloor\frac{cn}{\log b+\alpha}\right\rfloor .
+\]
+Indeed use translates of the first $k$ coordinates in the last factor. Each translate has at most $b^{2k}$ copies, counted by start and step. For each copy the possible first coordinates have density at most $C\e^{-cn}$. Delete one point per copy as above and divide by $b^k$, using the trivial density bound for $k=0$.
+
+This iterates for any fixed list of prime powers and four-point patterns from Theorems~\ref{th:main} and~\ref{th:cyclic}. For these patterns, if dimensions differ, restrict to translates of the first $\min_i n_i$ coordinates in every factor. For equal dimensions and pairwise coprime moduli the product is the pattern of all simultaneous index choices, with a step of full order. For example, take $\{0,1,2,3\}$ modulo eight and $\{0,1,3,4\}$ modulo nine. The result gives a sixteen-point pattern modulo $72$. Coprimality is needed only for this interpretation.
+
+There is a reason to keep the prefactor in the product bounds \cite[Section~1]{PP}. In $\Z_4\times\F_3$ the union of the two coordinate axes contains no twelve-term progression. Its square contains the product of a four-point line in one block with a three-point line in the other.
+
+\parthead{Several pairs with lower-digit dependencies}\label{sec:tri}
+The pivot argument does not use the group law. Put $V=\F_p^n$. A word $X\in V^m$ has layers $X_0,\ldots,X_{m-1}$, and $X_{<j}$ denotes its first $j$ layers. Fix $\ell\ge2$. For inputs $X^1,\ldots,X^\ell$ define outputs $Y^1,\ldots,Y^\ell$ by
+\begin{equation}\label{eq:tri}
+      Y^i_0=X^i_0,\qquad
+      Y^i_j=X^i_j+L_{ij}(X^1_{<j},\ldots,X^\ell_{<j})\quad(1\le j<m).
+\end{equation}
+Each coordinate of $L_{ij}$ is an arbitrary function of the same coordinate of those $\ell$ prefixes that vanishes when the $\ell$ prefixes agree in that coordinate. Different coordinates may use different functions. In this section the letter $W$ with an index denotes the weight of a layer.
+
+\newpage
+\begin{theorem}\label{th:tri}
+Let $p$ be prime and let $m,\ell\ge2$ be integers. Fix $0\le\gamma<1-1/p$. Put $W_1=(\ell-1)(p-1)$ and $W_{j+1}=\big(1+(2\ell-1)(p-1)\big)W_j$. For $\delta>0$ and $0<t<1$ let
+\[
+ \tau=\frac{6\delta^2}{(p^2-1)\sum_{j=1}^{m-1}W_j^2},\qquad
+ \beta=-2\ell\delta\log t+\ell\log\Big(\varphi(t)\prod_{j=1}^{m-2}\varphi(t^{W_j})\Big),
+\]
+with $\varphi$ as in \eqref{eq:rank} and the empty product equal to one, and
+\[
+   c=\min\big\{\tau,\ (1-H_p(\gamma))\log p-\beta\big\},\qquad H_p(0)=0 .
+\]
+Put $C_\ell=2+\sum_{i=0}^{\ell-1}p^i$. For every $n\ge1$ and all maps as above, any $A\subseteq V^m$ of density $\rho(A)>C_\ell\e^{-cn}$ contains all $2\ell$ entries of a system \eqref{eq:tri} with
+\[
+ \left|\supp\left(\sum_i \xi_i X^i_0\right)\right|>\gamma n
+          \qquad\text{for every }0\ne \xi\in\F_p^\ell.
+\]
+For every $0\le\gamma<1-1/p$ there are $\delta,t$ with $c>0$. An input and its output may coincide.
+\end{theorem}
+
+\lead{Sharp support threshold.} At $\gamma=1-1/p$ take all words whose first layer has at most $\gamma n$ nonzero coordinates. Even $\xi=(1,0,\ldots,0)$ fails the required inequality. For $p\mid n$ the binomial mass at the mean is maximal, so this set has density at least $1/(n+1)$. Thus no exponential density threshold is possible at or above the endpoint. This obstruction uses the condition on \emph{all} combinations, including individual inputs.
+
+\lead{Example.} Let $B$ be an $\ell\times\ell$ integer matrix with zero row sums and put $Y=(\mathrm{Id}+pB)X$ for a column of $\ell$ elements of $\Z_{p^m}^n$. In layer $j$ this adds to the input digit a function of the digits below $j$. When all inputs agree modulo $p^j$, the added term $pBX$ vanishes modulo $p^{j+1}$. If every row of $B$ is nonzero modulo $p$, the support conclusion gives order $p^{m-1}$ for every $Y^i-X^i$. Also the residues of different pairs are distinct. Hence all $2\ell$ points are distinct. We give sharper rates for this example after the proof.
+
+\lead{Proof of Theorem~\ref{th:tri}.} We may assume $c>0$. The first layer of a word is its residue $r$ and the remaining layers form its suffix $w$. Give a digit in suffix layer $j$ the weight $W_j$. The largest weight of a reduced monomial in one suffix is $\overline W=(p-1)n\sum_jW_j$. Let $D=\overline W/2+\delta n$ and let $E$ be the number of reduced monomials of weight above $D$. The weight of a random monomial is a sum of independent terms $W_j\epsilon$ with $\epsilon$ uniform on $\{0,\ldots,p-1\}$. By the estimate before \eqref{eq:tail} for digits uniform on $\{0,\ldots,p-1\}$ at $\lambda W_j$, each centred term contributes a factor at most $\exp((p^2-1)W_j^2\lambda^2/24)$ to the moment generating function, and Markov's inequality gives $E\le\e^{-\tau n}p^{(m-1)n}$.
+
+\emph{Pivots.} Let $R$ be the set of residues whose fibre has more than $2E$ points, so that $\rho(A)\le2\e^{-\tau n}+|R|/p^n$. Take opposite pivots $t_r,f_r,g_r$ on each such fibre, as in Section~\ref{sec:matrix}, for functions of weighted degree at most $D$ and the lexicographic order with layer one first. Write $X^i=(r_i,w_i)$ and $Y^i=(r_i,w'_i)$, and form the tensor
+\[
+   \Theta(r_1,\ldots,r_\ell)=\sum_{w_1,\ldots,w_\ell}\;
+                    \prod_{i=1}^\ell f_{r_i}(w_i)\,g_{r_i}(w'_i)
+\]
+on $R^\ell$. A nonzero summand has all $2\ell$ points in $A$. On the diagonal a nonzero summand has $w_i\ge t_r\ge w'_i$ for every $i$. All residues agree, so the shifts in layer one vanish and layer one of every $w_i,w'_i$ is that of $t_r$. Then all prefixes agree through layer one, the shifts in layer two vanish, and so on. Thus $\Theta(r,\ldots,r)=1$ for every $r\in R$.
+
+\emph{Costs.} In factor $i$ fix $r_i$ and regard the factor as a reduced polynomial in the other variables. Charge a digit of $w_i$ in layer $j$ the amount $W_j$, a digit in layer $j$ of any other suffix $2W_j$, and a digit of any other residue one. A shift in layer $j$ is a function of $(\ell-1)+\ell(j-1)$ of these digits in one coordinate, each to a power at most $p-1$. Its cost is at most
+\[
+       (\ell-1)(p-1)+(2\ell-1)(p-1)\sum_{1\le k<j}W_k=W_j,
+\]
+where the equality follows from the definition of the weights by induction. So every digit of $w'_i$ in layer $j$ costs at most $W_j$, and factor $i$ costs at most $2D=\overline W+2\delta n$.
+
+\emph{Expansion.} Write factor $i$ as a sum of $P_{i,\mu_i}(w_i)\,\mu_i$ over reduced monomials in foreign variables, with coefficients depending on $r_i$. For a choice $(\mu_1,\ldots,\mu_\ell)$ collect the powers of digits of $r_i$ in their product into $\alpha_i$, and those of $w_i$ into $\omega_i$. Keep the exponents unreduced for the moment. The contribution to $\Theta$ is
+\[
+      \prod_{i=1}^{\ell}\Big(\alpha_i(r_i)\sum_{w_i}P_{i,\mu_i}(w_i)\,\omega_i(w_i)\Big).
+\]
+If it is nonzero, the sum in each factor needs a monomial of weight at least $\overline W$. Let $e$ be the total degree in residue digits and $\Omega$ the total weight in suffix digits in $\prod_i\mu_i$. The $\mu_i$ cost $e+2\Omega$ in all. Hence
+\[
+   \ell\,\overline W\le\sum_i\wt(P_{i,\mu_i})+\Omega
+       \le\ell(\overline W+2\delta n)-(e+2\Omega)+\Omega,
+       \qquad e+\Omega\le2\ell\delta n.
+\]
+
+\emph{One variable at a time.} Fix $i$ and let $U_i$ be the span, as functions on $R$, of all sections of $\Theta$ with only $r_i$ varying. The $i$th bracket above is determined by $\mu_i$ and the \emph{reduced} product $\alpha_i\omega_i$. All other brackets are constant in $r_i$. The monomial $\mu_i$ uses $\ell-1$ foreign words, and $\alpha_i\omega_i$ uses just one word. Together these monomials have total degree in residue digits plus weight in suffix digits at most $e+\Omega$, since they collect disjoint occurrences of variables and reduction cannot increase costs. The top suffix layer is absent. Thus
+\[
+   \dim U_i\le\left[t^{-2\ell\delta}
+       \Big(\varphi(t)\prod_{j=1}^{m-2}\varphi(t^{W_j})\Big)^\ell\right]^n
+       =\e^{\beta n}.
+\]
+This count retains just the data needed in one bracket. Counting all $\ell(\ell-1)$ ordered pairs of words would give a larger bound for $\ell>2$.
+
+\emph{Independent residues.} Let $B_\gamma$ be the size of the ball of radius $\gamma n$. Starting with $S=R$, whenever some function in $U_i$ has between $1$ and $p^{i-1}B_\gamma$ nonzero values on $S$, delete their support from $S$. This lowers the dimension of $U_i$ restricted to $S$ by at least one, since a nonzero restriction becomes zero. None of the other dimensions increases. Thus the procedure stops after deleting at most
+\[
+                  B_\gamma \sum_{i=1}^{\ell}p^{i-1}\dim U_i
+                    \le B_\gamma\,\e^{\beta n}\sum_{i=0}^{\ell-1}p^i
+\]
+residues. If $S$ is nonempty take $r\in S$. Starting from $\Theta(r,\ldots,r)=1$, change the arguments in order, preserving a nonzero value. At stage $i$ the relevant section is nonzero somewhere on $S$, hence at more than $p^{i-1}B_\gamma$ points. Avoid the balls about the at most $p^{i-1}$ linear combinations of the previous choices and choose $r_i$ in the remaining support. This includes avoiding the ball about zero at the first stage. In any nonzero combination let $i$ be the last index with $\xi_i\ne0$. After division by $\xi_i$ the support condition is just the distance condition imposed on $r_i$.
+
+A nonzero summand at the resulting tuple supplies all the required points. If there is no such system, $S$ must have become empty. By the ball estimate in Corollary~\ref{cor:steps}(b),
+\[
+   \rho(A)\le2\e^{-\tau n}
+        +\e^{\beta n}p^{(H_p(\gamma)-1)n}\sum_{i=0}^{\ell-1}p^i
+        \le C_\ell\,\e^{-cn}.
+\]
+Finally $\beta\to0$ as $\delta=t\to0$. \myend
+
+\lead{Counting ordered residue tuples.}
+With the hypotheses of Theorem~\ref{th:tri}, put $a=p^n(\rho(A)-C_\ell\e^{-cn})>0$ and $d=\e^{\beta n}$. There are at least
+\[
+                              (a/\ell)^\ell d^{\,1-\ell}
+\]
+distinct ordered tuples $(X^1_0,\ldots,X^\ell_0)$ realised with the stated support property.
+Indeed $|R|\ge a+dB_\gamma\sum_{i=0}^{\ell-1}p^i$ by the two bounds defining $c$.
+Set $T=a/(\ell d)$. Perform the support deletions only for $2\le i\le\ell$, deleting nonempty supports of size strictly below $p^{i-1}B_\gamma+T$. At most
+$dB_\gamma\sum_{i=1}^{\ell-1}p^i+(\ell-1)dT$ residues are deleted. At least $a/\ell+dB_\gamma$ remain, giving at least $a/\ell$ first choices outside the ball about zero.
+For each such $r$, start at $\Theta(r,\ldots,r)=1$ and keep the first slot fixed.
+At each later slot there are at least $T$ legal continuations after excluding the balls about the preceding span. Multiplication gives the count.
+
+\lead{Linear shifts.} For $Y=(\mathrm{Id}+pB)X$ with zero row sums, the same result holds using
+\[
+       \tau=\frac{6\delta^2}{h^2-1},\qquad
+       \beta=-2\ell\delta\log t+\ell\log(\varphi(t)\psi(t)).
+\]
+Indeed give suffix layer $j$ weight $p^{j-1}$ and charge $p$ times that for foreign suffix digits. In the suffix formula $w'_i=w_i+\sum_k B_{ik}(r_k+pw_k)$, the substitution rule in Section~\ref{sec:digits} works for any number of summands. Use \eqref{eq:tail} for the suffix of modulus $h=p^{m-1}$. The count uses $e+(p-1)\Omega\le2\ell\delta n$, giving the factor $\psi$ per word.
+
+For instance, in $\Z_9^n$ take $\ell=3$ and $Y^i=X^i+3(X^{i+1}-X^i)$ with cyclic indices. With $\gamma=1/10$, $\delta=3/100$ and $t=11/200$, we have $c>1/1500$. Density above $15\,\e^{-n/1500}$ therefore forces six distinct points, with every nonzero linear combination of the three input residues supported on more than $n/10$ coordinates.
+
+\parthead{Group applications and limits}\label{sec:scope}
+\lead{Word maps in finite $p$-groups.} For prime $p$ let $P$ have order $p^m$ with $m\ge2$ and let $N$ be a subgroup of index $p$. Choose a series $P=P_0\supset P_1=N\supset\cdots\supset P_m=1$ normal in $P$, with each $P_j/P_{j+1}$ of order $p$ and central in $P/P_{j+1}$. Indeed $N$ is normal, and if $N\ne1$, the conjugation action on $N$ has a multiple of $p$ fixed points. Factor out a central subgroup of order $p$ in $N$ and proceed by induction. Fix $u_j\in P_j\smallsetminus P_{j+1}$. Each element has a unique expression $u_0^{d_0}\cdots u_{m-1}^{d_{m-1}}$ with $0\le d_j<p$, and its first $j$ digits specify its coset of $P_j$.
+
+For each $i$ let $Y^i$ be a word in $X^1,\ldots,X^\ell$ and their inverses with total exponent sum one. Suppose its exponent sum in $X^k$ is $\mathbf 1_{k=i}$ modulo $p$. Then Theorem~\ref{th:tri} applies in $P^n$, with residues in $(P/N)^n$. To see this, reduce first modulo $N$, where the exponent condition fixes the residue. Next work modulo $P_{j+1}$ and replace $X^k$ by $X^k h_k$ for arbitrary $h_k\in P_j$. Each $h_k$ is central of order dividing $p$ in the quotient. The output is therefore multiplied by $h_i$, so its digit in layer $j$ changes by the same amount as the input digit. Their difference depends only on the previous digits. When these prefixes agree one can start with identical representatives. The total exponent condition gives identical outputs there, so the shifts vanish.
+
+For example, with $d=X^{-1}Y$ one obtains $X,Y,Xd^{pa},Yd^{pb}$ for any integers $a,b$. The theorem controls the images of $X,Y$ in $(P/N)^n$. In groups of exponent $p$ each output here equals its own input. For related group algebra methods in three-term problems see Petrov \cite[Theorem~6]{P16} and Sawin \cite[Theorem~1.5]{Sa17}. Sabatini \cite[Section~1]{Sab} considers general progressions in finite groups with any nonidentity step, allowing repetitions.
+
+\lead{Noncommuting entries in $Q_8$.} Put $N=\langle i\rangle$ in the quaternion group $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. A set $A\subseteq Q_8^n$ of density above $3\e^{-n/1400}$ contains
+\[
+           X,\quad Y,\quad Xz,\quad Yz,\qquad z=(X^{-1}Y)^2,
+\]
+with $X,Y$ noncommuting in more than $n/10$ coordinates. In each such coordinate $z=-1$. Moreover all three nonzero combinations of the two residues modulo $N$ have support greater than $n/10$. The four points are distinct.
+
+For the four points alone one could use a cyclic subgroup and average over cosets \cite[Lemma~2.1]{Sab}. To obtain all the stated conditions, partition each coordinate into the coset $i\langle j\rangle$ and the four singletons in $\langle j\rangle$. Under uniform measure the number $s$ of coset coordinates has law $\mathrm{Bin}(n,1/2)$ and the number of frozen coordinates in $\{\pm j\}$ has law $\mathrm{Bin}(n,1/4)$. Outside a collection of cells of total measure at most $2\e^{-0.0018n}$, we have $s\ge .47n$ and more than $n/10$ frozen coordinates in $\{\pm j\}$. Indeed the lower tail at fraction $u<v$ for $\mathrm{Bin}(n,v)$ is bounded by
+\[
+   \exp\big(-n[u\log(u/v)+(1-u)\log((1-u)/(1-v))]\big)\le\e^{-2n(u-v)^2}.
+\]
+The first bound follows by applying Markov's inequality to $t^{\mathrm{Bin}(n,v)}$ at $t=u(1-v)/(v(1-u))$. The bracket has minimum zero at $u=v$ and second derivative at least four in $u$.
+
+Identify a remaining cell with $\Z_4^s$ using $a\mapsto ij^a$ in the free coordinates. An additive step $b$ becomes right multiplication by $j^b$, since $(ij^a)j^b=ij^{a+b}$. A progression with step odd in more than $10s/47\ge n/10$ coordinates gives all the assertions. In each odd coordinate the first two entries lie on different quaternion axes, so they anticommute, differ modulo $N$, and their ratio has square $-1$. The frozen $\pm j$ entries give the required support for each individual residue. Thus in the absence of the configuration, Corollary~\ref{cor:steps}(b) bounds the density in every such cell by $\e^{-n/1400}$, since $.47(121/20000)(1-H_2(10/47))>1/1400$. This gives $3\e^{-n/1400}$ overall.
+
+\lead{Indices that are close $p$-adically.} Suppose $p^e$ divides both $a$ and $b$ for some $1\le e\le m-2$, so that the two indices in each class agree modulo $p^{e+1}$. In the proof of Lemma~\ref{lem:carry} a digit of $s$ then occurs with a coefficient divisible by $p^e$ and a digit of $z$ in layer $i$ with a coefficient divisible by $p^{i+1+e}$, and the lemma holds with these larger weights for the foreign variables. Inequality \eqref{eq:slack} becomes $p^e(|S|+|T|)+(p^{e+1}-1)(\wt(U)+\wt(V))\le4\delta n$, which at level $p^e\delta$ allows no more tuples than \eqref{eq:slack} at level $\delta$, since $(p^{e+1}-1)/p^e\ge p-1$. Use levels $p^e\delta_k$ in place of $\delta_k$. The rank estimate is unchanged in terms of $\delta_k$, while the tail exponent becomes $6p^{2e}\delta_k^2/(h^2-1)$. Since $h\ge p^{e+1}$ and $4\delta<p-1$, we have $4\zeta\ge3/(p+1)\ge12p^{2e}\delta/(h^2-1)$. Thus the level argument multiplies the exponent of Theorem~\ref{th:cyclic} by $p^{2e}$.
+
+For $e=m-2$ the two points of each pair differ by an element of order $p$, as for $\{0,1,4,5\}$ modulo $8$. This case needs none of the above. The shift changes only the top digit and depends only on the two residues. Keeping for each residue a single string of middle digit vectors with the most top digits therefore gives a set of at least the same density in $\Z_{p^2}^n$ without a copy of $\{0,1,pa',1+pb'\}$, where $a=p^{m-2}a'$ and $b=p^{m-2}b'$. So the exponent of $q=p^2$ applies, and for $\{0,1,4,5\}$ modulo $8$ the bound follows from Karam's theorem. The gain for $1\le e<m-2$ does use the weights.
+
+\lead{Limits of the method.} With three functions supported on a fibre and total degree near the maximum weight, one would have degree at most about a third of that weight. A fibre can be almost full and still support no nonzero function of this degree. Indeed evaluation on a suitable set of as many points as the dimension of the low-degree space is injective there, and this dimension is exponentially small relative to the ambient size by symmetry and \eqref{eq:tail}. Take the complement of those points. This obstructs the analogous argument for five consecutive terms modulo eight. For four consecutive terms over $\F_5$ all four indices have different residues. There is then no local pair for the contraction in Section~\ref{sec:three}. For five terms modulo nine, the two pairs at indices $0,3$ and $1,4$ leave the term at index $2$ uncontrolled. Replacing three by five in the product with full lines would require an exponential bound for subsets of $\F_5^n$ without a full line. We do not know one, compare \cite[Section~5]{CLP24}.
+
+\lead{A restriction on digit weights.} For $p\nmid a$, the coefficient of $s\prod_{i<j} w_i^{p-1}$ in layer $j$ of $w'$ in one coordinate is exactly $(-1)^j a$ in $\F_p$, for every $j$ and every fixed $r$. Apply the series calculation of Section~\ref{sec:digits} to $(1-pa)w+pa z+a(s-r)$ in Lemma~\ref{lem:carry}. Each digit now occurs in a single factor, of degree at most $p-1$ in that digit. To produce the indicated monomial one needs at least
+\[
+                     1+\sum_{i<j}(p-1)p^i=p^j
+\]
+powers of the series variable. Equality forces the linear choice for $s$, the highest power of every lower $w_i$, and constants elsewhere. The leading coefficients are $a$ and $(1-pa)^{p-1}/(p-1)!=-1$ in $\F_p$, proving the formula.
+
+Consequently any positive layer weights that bound each output digit by its input weight, with residue cost $\omega_s$, satisfy $\omega_j\ge\omega_s+(p-1)\sum_{i<j}\omega_i$, hence $\omega_j\ge p^j\omega_s$. Under the same counting rule as \eqref{eq:rank}, the residue terms alone require $t^{-4\delta}\varphi(t^{\omega_s})^2\le p$. Thus $4\delta/\omega_s<p-1$ by Section~\ref{sec:est}. The resulting quadratic rate satisfies
+\[
+   \frac{6\delta^2}{(p^2-1)\sum_j\omega_j^2}
+       \le \frac{6(\delta/\omega_s)^2}{h^2-1}
+       <\frac{3(p-1)^2}{8(h^2-1)} .
+\]
+This explains the order $4^{-m}$ for $p=2$ within these two estimates. It places no restriction on the true extremal exponent.
+
+We do not know whether the true exponent decays with $m$. Let $I=\{0,1,2,3\}$ and $q=2^m$. The preimage under reduction modulo four of a subset of $\Z_4^n$ without a copy has no copy, and Cartesian powers preserve this property. The set of $128$ points in $\Z_4^4$ without a copy constructed by Elsholtz and Pach \cite[proof of Theorem~3.5]{EP}, which is also checked with the source, therefore yields sets of density $2^{-n/4}$ without a copy in $\Z_{2^m}^n$ for every $m\ge2$ and every $n$ divisible by four. So no bound $\e^{-cn}$ with $c>(\log2)/4\approx0.173$ holds for any $m$, and for $q=4$ the best exponent lies between $0.006061$ and $(\log2)/4$.
+
+\lead{Question.} For $p=2$ or $3$, is there a constant $c>0$ independent of $m$ such that, for every $m\ge2$ and every $n$, each subset of $\Z_{p^m}^n$ without four consecutive terms with a step of order $p^m$ has density at most $\e^{-cn}$?
+
+
+
+\lead{Verification.}
+The supplementary Lean files prove Theorem~\ref{th:cyclic}, admissibility of the eight choices in Table~\ref{tab:rates} and Corollary~\ref{cor:steps}(a) for two classes. For Proposition~\ref{pr:count} they verify the abstract rank loss in a fibre, the count of isolated blocks given the separated expansions and vanishing conditions, and the degree inequality. Theorem~\ref{th:main} and the bound for four consecutive terms modulo nine rely on the written proof. The repository lists the full scope and the finite checks.
+
+\begingroup
+\renewcommand{\refname}{\large References}
+\setlength{\emergencystretch}{3em}
+\raggedright
+\begin{thebibliography}{99}\setlength{\itemsep}{4pt}
+\bibitem{CFP} D. Conlon, J. Fox and H. T. Pham. \emph{A note on arithmetic progressions with restricted differences}. Preprint, 13 May 2026.
+\href{https://arxiv.org/abs/2605.13628v1}{arXiv:2605.13628v1}.
+
+\bibitem{CLP} E. Croot, V. F. Lev and P. P. Pach.
+\emph{Progression-free sets in $\Z_4^n$ are exponentially small}.
+Annals of Mathematics \textbf{185} (2017), 331--337.
+\href{https://doi.org/10.4007/annals.2017.185.1.7}{doi:10.4007/annals.2017.185.1.7}.
+
+\bibitem{CLP24} E. Croot, V. F. Lev and P. P. Pach. \emph{Past and future of the cap set problem}. Preprint, 5 August 2024.
+\href{https://arxiv.org/abs/2408.02328v1}{arXiv:2408.02328v1}.
+
+\bibitem{EG} J. S. Ellenberg and D. Gijswijt.
+\emph{On large subsets of $\F_q^n$ with no three-term arithmetic progression}.
+Annals of Mathematics \textbf{185} (2017), 339--343.
+\href{https://doi.org/10.4007/annals.2017.185.1.8}{doi:10.4007/annals.2017.185.1.8}.
+
+\bibitem{EP} C. Elsholtz and P. P. Pach. \emph{Caps and progression-free sets in $\Z_m^n$}. Designs, Codes and Cryptography \textbf{88} (2020), 2133--2170.
+\href{https://doi.org/10.1007/s10623-020-00769-0}{doi:10.1007/s10623-020-00769-0}. \href{https://arxiv.org/abs/1903.08266v1}{arXiv:1903.08266v1}.
+
+\bibitem{FL} J. Fox and L. M. Lov\'asz. \emph{A tight bound for Green's arithmetic triangle removal lemma in vector spaces}.
+Advances in Mathematics \textbf{321} (2017), 287--297.
+\href{https://doi.org/10.1016/j.aim.2017.09.037}{doi:10.1016/j.aim.2017.09.037}. \href{https://arxiv.org/abs/1606.01230v6}{arXiv:1606.01230v6}.
+
+\bibitem{Ka} G. Kalai. \emph{P\'eter P\'al Pach and Rich\'ard Palincza: a glimpse beyond the horizon}. Blog post, 20 November 2020, \href{https://gilkalai.wordpress.com/2020/11/20/peter-pal-pach-and-richard-palincza-a-glimpse-beyond-the-horizon/}{gilkalai.wordpress.com}.
+
+\bibitem{K} T. Karam. \emph{A rank on order-4 tensors and exponentially small density for subsets of $\Z_4^n$ without 4-term progressions}. Preprint, 16 December 2026.
+\href{https://arxiv.org/abs/2612.27199v1}{arXiv:2612.27199v1}.
+
+\bibitem{KL} S. R. Karingula and S. Lovett. \emph{Limitations of the slice rank method in additive combinatorics}. Preprint, 22 September 2026.
+\href{https://arxiv.org/abs/2609.27044v1}{arXiv:2609.27044v1}.
+\bibitem{Li} H. Li. \emph{The large $k$-term progression-free sets in $\Z_q^n$}. Preprint, version of 8 December 2016.
+\href{https://arxiv.org/abs/1610.00247v3}{arXiv:1610.00247v3}.
+
+\bibitem{PP} P. P. Pach and R. Palincza. \emph{Sets avoiding six-term arithmetic progressions in $\Z_6^n$ are exponentially small}. SIAM Journal on Discrete Mathematics \textbf{36} (2022), 1135--1142.
+\href{https://doi.org/10.1137/21M1413766}{doi:10.1137/21M1413766}. Quoted from the preprint \href{https://arxiv.org/abs/2009.11897v1}{arXiv:2009.11897v1}.
+
+\bibitem{P16} F. Petrov. \emph{Combinatorial results implied by many zero divisors in a group ring}. Preprint, version of 16 April 2020.
+\href{https://arxiv.org/abs/1606.03256v4}{arXiv:1606.03256v4}.
+
+\bibitem{PPo} F. Petrov and C. Pohoata. \emph{Improved bounds for progression-free sets in $C_8^n$}. Israel Journal of Mathematics \textbf{236} (2020), 345--363.
+\href{https://arxiv.org/abs/1805.05549v1}{arXiv:1805.05549v1}.
+
+\bibitem{Sab} L. Sabatini. \emph{Progression-free sets in class $2$ and arbitrary finite groups}. Preprint, 10 November 2026.
+\href{https://arxiv.org/abs/2611.14464v1}{arXiv:2611.14464v1}.
+
+\bibitem{Sa17} W. Sawin. \emph{Bounds for matchings in nonabelian groups}. Preprint, 3 February 2017.
+\href{https://arxiv.org/abs/1702.00905v1}{arXiv:1702.00905v1}.
+
+\bibitem{S16} D. Speyer. \emph{Bounds for sum-free sets in prime power cyclic groups, three ways}. Blog post, 8 July 2016, \href{https://sbseminar.wordpress.com/2016/07/08/bounds-for-sum-free-sets-in-prime-power-cyclic-groups-three-ways/}{sbseminar.wordpress.com}.
+
+\bibitem{T} T. Tao. \emph{A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound}. Blog post, 18 May 2016, \href{https://terrytao.wordpress.com/2016/05/18/a-symmetric-formulation-of-the-croot-lev-pach-ellenberg-gijswijt-capset-bound/}{terrytao.wordpress.com}.
+\end{thebibliography}
+\endgroup
+\end{document}
